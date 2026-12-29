@@ -107,6 +107,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #mgames button{border-radius:22px;padding:8px 6px;color:#fff;font-size:16px;font-weight:800;line-height:1.1}#mgames button:first-child{font-size:21px}#mgames button:first-child svg{width:78px;height:78px}
 #mgames svg{width:56px;height:56px;display:block;margin:0 auto 2px}#mgames small{display:block;font-size:13px;font-weight:600;margin-top:2px}
 #mwho{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important}#mwho button{height:60px!important;border-radius:14px!important}#mwho svg{height:58px!important}
+@media(min-width:700px) and (max-height:900px){#mcard{padding-top:20px}#mcard>div{max-width:660px;gap:10px}#mgames{grid-template-columns:repeat(4,minmax(0,1fr))}#mgames button:first-child{grid-column:span 2!important}#mgames button{grid-column:auto!important}#mwho{grid-template-columns:repeat(9,minmax(0,1fr))!important}}
 #mhub{min-height:52px;border-radius:20px;background:#3f7de0;color:#fff;font-weight:800;font-size:18px}
 #mwin{flex-wrap:wrap}
 #mtip{position:absolute;left:16px;right:16px;top:84px;margin:0 auto;max-width:360px;text-align:center;background:var(--milk);border-radius:22px;padding:10px 16px;font-size:19px;font-weight:800;pointer-events:none}
@@ -633,5 +634,5 @@ addEventListener('keydown',ev=>{if(!M)return;if(/^Arrow(L|R)/.test(ev.key))M.k=e
 const fitR=()=>{const b=svg.getBoundingClientRect();if(!b.width)return;EX=Math.max(0,Math.min(280,400*b.height/b.width-500));svg.setAttribute('viewBox',`0 ${-EX} 400 ${500+EX}`);$('cr').setAttribute('y',-EX);$('cr').setAttribute('height',500+EX)};const ro=new ResizeObserver(fitR);ro.observe(svg);
 tray();go(S.room);
 }
-</script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script>
+</script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script>
 </body></html>
