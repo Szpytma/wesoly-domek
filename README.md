@@ -1,6 +1,6 @@
 # Wesoły domek
 
-Gra dla dzieci: urządzanie domku, przebieranie postaci, zamek i trzynaście minigier. Zwykły HTML i JavaScript, bez budowania.
+Gra dla dzieci: urządzanie domku, przebieranie postaci, zamek i czternaście minigier. Zwykły HTML i JavaScript, bez budowania.
 
 **Instalacja na iPadzie:** otwórz stronę w Safari, wybierz „Udostępnij”, potem „Do ekranu początkowego”. Po pierwszym uruchomieniu działa bez internetu. Postęp zapisuje się na urządzeniu.
 
