@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
 <title>Wesoły domek</title>
-<meta name="claude:search" content="Kolorowa gra dla dzieci po polsku: urządzanie domku. Przeciąga się meble, zabawki, jedzenie i postacie do sześciu pokoi, przebiera postacie w ubrania z szafy, zmienia kolory, ściany i podłogi, a dotknięte rzeczy się otwierają, świecą albo zmieniają miny. Do zamku można wejść, w środku są kolejne komnaty. Jest też ponad dwadzieścia minigier, w tym gokarty, wyspa z klocków 3D i nauka gry na pianinie i układanie własnych bajek, w zakładkach: karmienie potworków literami (ortografia), angielskie bąbelki i pociąg literek, kółko i krzyżyk, kot na rybie i królik na marchewce (także we dwoje), kolorowanka, puzzle, labirynt, lodziarnia, powtarzanie melodii, a kuku, małpa skacząca po lianach nad lawą, głodny rekin, łapanie jedzenia, baloniki, pary, skakanie i wspinaczka na wieżę, z nagrodami do domku. Okrągły, płaski, cukierkowy styl. Dollhouse, room decorating, home designer game for kids.">
+<meta name="claude:search" content="Kolorowa gra dla dzieci po polsku: urządzanie domku. Przeciąga się meble, zabawki, jedzenie i postacie do sześciu pokoi, przebiera postacie w ubrania z szafy, zmienia kolory, ściany i podłogi, a dotknięte rzeczy się otwierają, świecą albo zmieniają miny. Do zamku można wejść, w środku są kolejne komnaty. Jest też ponad dwadzieścia minigier, w tym gokarty, wyspa z klocków 3D i nauka gry na pianinie i układanie własnych bajek i składanie origami, w zakładkach: karmienie potworków literami (ortografia), angielskie bąbelki i pociąg literek, kółko i krzyżyk, kot na rybie i królik na marchewce (także we dwoje), kolorowanka, puzzle, labirynt, lodziarnia, powtarzanie melodii, a kuku, małpa skacząca po lianach nad lawą, głodny rekin, łapanie jedzenia, baloniki, pary, skakanie i wspinaczka na wieżę, z nagrodami do domku. Okrągły, płaski, cukierkowy styl. Dollhouse, room decorating, home designer game for kids.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -732,6 +732,7 @@ XD.balw={w:60,h:62,d:()=>`<g transform="translate(0 -28) scale(1.15)">${GM[19].B
 XD.gokart={w:110,h:100,d:()=>e(0,-3,50,6,'rgba(64,48,79,.2)')+`<g transform="translate(0 -34) scale(.8)"><svg x="-34" y="-66" width="68" height="72" viewBox="-50 -190 100 106">${person(CH[1],1)}</svg></g>`+r(-52,-26,20,24,8,I)+r(32,-26,20,24,8,I)+r(-44,-42,88,34,15,'#ffd23f')+r(-44,-20,88,12,6,'#e0a312')+e(-27,-26,8,8,W)+e(27,-26,8,8,W)+r(-13,-26,26,10,5,I)};
 XD.wyspk={w:100,h:92,d:()=>{const k=(x,y,a,b,c)=>`<g transform="translate(${x} ${y})">${p('M0-15L22-4L0 7L-22-4Z',a)+p('M-22-4L0 7V31L-22 20Z',b)+p('M22-4L0 7V31L22 20Z',c)}</g>`;return k(-22,-46,'#8edb78','#d9955f','#c47f4b')+k(22,-46,'#8edb78','#d9955f','#c47f4b')+k(0,-35,'#8edb78','#d9955f','#c47f4b')+k(0,-59,'#ffb8d6','#ff9ec7','#e87fae')+eyes(-11,-43,.01)}};
 XD.bajk={w:104,h:80,d:()=>p('M0-66Q-26-80-50-68V-8Q-26-20 0-6Q26-20 50-8V-68Q26-80 0-66Z','#fff8ea')+l('M0-66V-6','#d9c7a8',4)+l('M-40-54q14-5 28 1M-40-42q14-5 28 1','#d9c7a8',4)+`<g transform="translate(26 -44) scale(1.3)">${p(star,'#ffb02e')}</g>`+eyes(-26,-26,.6)};
+XD.orig={w:100,h:80,d:()=>p('M-36-72H36L44-60L28-14L10-2H-10L-28-14L-44-60Z','#ffb35c')+p('M-36-72L-54-36L-40-20L-30-54Z','#e0862f')+p('M36-72L54-36L40-20L30-54Z','#e0862f')+p('M-10-2L0-22L10-2Z','#fff3dc')+eyes(0,-46,1.1)};
 XD.xo={w:80,h:80,d:()=>l('M-13-78V-2M13-78V-2M-38-53H38M-38-27H38',W,5)+`<g transform="translate(-26 -66) scale(.27)">${XX()}</g><g transform="translate(0 -40) scale(.27)">${OO()}</g><g transform="translate(26 -14) scale(.27)">${XX()}</g><g transform="translate(26 -66) scale(.27)">${OO()}</g>`};
 XD.potw={w:150,h:176,d:()=>potwor('#9b6be0','#7044b5','ó',0,0)};
 XD.babel={w:90,h:90,d:()=>`<circle cy="-45" r="42" fill="#dff4ff" fill-opacity=".9" stroke="#fff" stroke-width="5"/>`+picAt('kaczka',0,-44,50)+e(-18,-66,9,6,W)};
@@ -1172,14 +1173,15 @@ const GM=[
  {n:'Gokarty',i:'gokart',c:'#f2545b',strona:'gokarty.html'},
  {n:'Pianinko',i:'pianino',c:'#3b2f73',strona:'pianino.html'},
  {n:'Wyspa klocków',i:'wyspk',c:'#2f9ec4',strona:'wyspa.html'},
- {n:'Bajkopis',i:'bajk',c:'#1f7a6d',strona:'bajka.html'}];
+ {n:'Bajkopis',i:'bajk',c:'#1f7a6d',strona:'bajka.html'},
+ {n:'Origami',i:'orig',c:'#3a93ac',strona:'origami.html'}];
 const nextPrize=()=>Object.entries(D).filter(([,d])=>d.need>S.stars).sort((a,b)=>a[1].need-b[1].need)[0];
 function starBox(){const n=nextPrize(),prev=Math.max(0,...Object.values(D).filter(d=>d.need<=S.stars).map(d=>d.need));$('mst').textContent=`Gwiazdki: ${S.stars}`;
  $('mnext').innerHTML=n?pic(n[0]):pic('puchar');$('mtx').textContent=n?`Do następnej nagrody brakuje ${n[1].need-S.stars}`:'Masz już wszystkie nagrody!';$('mbar2').firstChild.style.width=(n?Math.max(4,(S.stars-prev)/(n[1].need-prev)*100):100)+'%'}
 const show=(...on)=>{$('nk').hidden=true;for(const i of['mtabs','mwin','mgames','mwho','mgo','mhub','mp'])$(i).hidden=!on.includes(i);$('mbar').style.visibility=on.length?'hidden':'';$('mcard').hidden=!on.length;$('mcard').scrollTop=0};
 function mini(){sel=0;$('mini').hidden=false;M=null;mfit();$('mtip').hidden=true;$('mt').textContent='W co gramy?';starBox();cards();
  grupa()}
-const GRP=[['Moja postać',[22,20,4,19,0,3,11,16],1,'Wybierz, kim grasz:'],['Bohaterowie',[13,6,5,7,9,1]],['Główkowanie',[10,18,12,17,2,8]],['Nauka',[23,21,14,15,16]]];
+const GRP=[['Moja postać',[22,20,4,19,0,3,11,16],1,'Wybierz, kim grasz:'],['Bohaterowie',[13,6,5,7,9,1]],['Główkowanie',[10,18,12,17,2,8]],['Nauka',[24,23,21,14,15,16]]];
 function grupa(){const t=S.gt||0,G=GRP[t];$('mtabs').innerHTML=GRP.map((q,i)=>`<button data-t="${i}" aria-pressed="${i==t}">${q[0]}</button>`).join('');$('mp').textContent=G[3]||'';
  $('mgames').innerHTML=G[1].filter(i=>!(GM[i].zam&&S.stars<D.zamek.need&&!inZ())).map(i=>{const q=GM[i],h=i==4&&S.tw?'Piętro '+S.tw:S.hs[i]?(i==6?`Poziom ${S.ml||1}`:'Rekord '+S.hs[i]):'Nowa gra';return`<button data-i="${i}" style="background:${q.c}">${pic(q.i,0)}${q.n}<small>${h}</small></button>`}).join('');show('mtabs','mgames',...(G[2]?['mwho','mp']:[]))}
 
