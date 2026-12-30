@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
 <title>Wesoły domek</title>
-<meta name="claude:search" content="Kolorowa gra dla dzieci po polsku: urządzanie domku. Przeciąga się meble, zabawki, jedzenie i postacie do sześciu pokoi, przebiera postacie w ubrania z szafy, zmienia kolory, ściany i podłogi, a dotknięte rzeczy się otwierają, świecą albo zmieniają miny. Do zamku można wejść, w środku są kolejne komnaty. Jest też dwadzieścia minigier w zakładkach: karmienie potworków literami (ortografia), angielskie bąbelki i pociąg literek, kółko i krzyżyk, kot na rybie i królik na marchewce (także we dwoje), kolorowanka, puzzle, labirynt, lodziarnia, powtarzanie melodii, a kuku, małpa skacząca po lianach nad lawą, głodny rekin, łapanie jedzenia, baloniki, pary, skakanie i wspinaczka na wieżę, z nagrodami do domku. Okrągły, płaski, cukierkowy styl. Dollhouse, room decorating, home designer game for kids.">
+<meta name="claude:search" content="Kolorowa gra dla dzieci po polsku: urządzanie domku. Przeciąga się meble, zabawki, jedzenie i postacie do sześciu pokoi, przebiera postacie w ubrania z szafy, zmienia kolory, ściany i podłogi, a dotknięte rzeczy się otwierają, świecą albo zmieniają miny. Do zamku można wejść, w środku są kolejne komnaty. Jest też dwadzieścia jeden minigier, w tym gokarty, w zakładkach: karmienie potworków literami (ortografia), angielskie bąbelki i pociąg literek, kółko i krzyżyk, kot na rybie i królik na marchewce (także we dwoje), kolorowanka, puzzle, labirynt, lodziarnia, powtarzanie melodii, a kuku, małpa skacząca po lianach nad lawą, głodny rekin, łapanie jedzenia, baloniki, pary, skakanie i wspinaczka na wieżę, z nagrodami do domku. Okrągły, płaski, cukierkowy styl. Dollhouse, room decorating, home designer game for kids.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -113,6 +113,8 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #mtip{position:absolute;left:16px;right:16px;top:84px;margin:0 auto;max-width:360px;text-align:center;background:var(--milk);border-radius:22px;padding:10px 16px;font-size:19px;font-weight:800;pointer-events:none}
 #ms .cd{transition:transform .16s;cursor:pointer}
 </style>
+<style>#kart{position:fixed;inset:0;z-index:12;background:#ffd23f}#kart iframe{width:100%;height:100%;border:0;display:block}</style>
+<div id="kart" hidden></div>
 <section id="mini" hidden aria-label="Gry"><svg id="ms"></svg>
  <div id="mbar"><b id="mpts">0</b><div id="mtime"><i></i></div><button id="mx" aria-label="Wyjdź"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
  <div id="mcard"><div><h2 id="mt"></h2>
@@ -726,6 +728,7 @@ const XX=(m=0)=>l('M-27-27L27 27M27-27L-27 27','#bd3743',19)+l('M-27-27L27 27M27
  OO=(m=0)=>`<circle r="27" fill="#8fe3ff" stroke="#2a58a8" stroke-width="15"/><circle r="27" fill="none" stroke="#3f7de0" stroke-width="10"/>`+e(-8,-5,3,4,I)+e(8,-5,3,4,I)+l(m?'M-9 5Q0 15 9 5':'M-6 6Q0 11 6 6',I,3);
 XD.nume={w:80,h:80,d:()=>r(-38,-78,76,76,10,'#fffdf6')+p('M-38-40Q-20-60 0-40T38-40V-12Q38-2 28-2H-28Q-38-2-38-12Z','#7be0c3')+e(16,-60,11,11,'#ffd23f')+txt('1',-12,-14,26,I)+txt('2',16,-53,17,I)};
 XD.balw={w:60,h:62,d:()=>`<g transform="translate(0 -28) scale(1.15)">${GM[19].BAL()}</g>`};
+XD.gokart={w:110,h:100,d:()=>e(0,-3,50,6,'rgba(64,48,79,.2)')+`<g transform="translate(0 -34) scale(.8)"><svg x="-34" y="-66" width="68" height="72" viewBox="-50 -190 100 106">${person(CH[1],1)}</svg></g>`+r(-52,-26,20,24,8,I)+r(32,-26,20,24,8,I)+r(-44,-42,88,34,15,'#ffd23f')+r(-44,-20,88,12,6,'#e0a312')+e(-27,-26,8,8,W)+e(27,-26,8,8,W)+r(-13,-26,26,10,5,I)};
 XD.xo={w:80,h:80,d:()=>l('M-13-78V-2M13-78V-2M-38-53H38M-38-27H38',W,5)+`<g transform="translate(-26 -66) scale(.27)">${XX()}</g><g transform="translate(0 -40) scale(.27)">${OO()}</g><g transform="translate(26 -14) scale(.27)">${XX()}</g><g transform="translate(26 -66) scale(.27)">${OO()}</g>`};
 XD.potw={w:150,h:176,d:()=>potwor('#9b6be0','#7044b5','ó',0,0)};
 XD.babel={w:90,h:90,d:()=>`<circle cy="-45" r="42" fill="#dff4ff" fill-opacity=".9" stroke="#fff" stroke-width="5"/>`+picAt('kaczka',0,-44,50)+e(-18,-66,9,6,W)};
@@ -1078,18 +1081,22 @@ const GM=[
    const ile=M.gl.length;M.gl=M.gl.filter(g=>!g.o);if(ile&&!M.gl.length&&M.win==null){M.win=1.5;M.inv=9;score(5,200,MH*.4);hero(1);M.mt=9;[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,f,.2,.13,'triangle'),i*110))}
    if(!M.inv&&!M.st&&mok(M)){M.st=.9;M.inv=1.4;hero(2);M.mt=.9;beep(600,300,.25,.12)}
    for(const u of M.pu||[])if(Math.hypot(u.x-M.x,u.y-M.y)<.6){u.o=1;u.g.remove();if(u.h=='r')M.rg++;else if(u.h=='b')M.n1++;else if(u.h=='s')M.sp=Math.min(6.5,M.sp+.8);else{M.hp=Math.min(3,M.hp+1);this.serca()}score(1,...P0(u.x,u.y));hero(1);M.mt=.5}M.pu=(M.pu||[]).filter(u=>!u.o);
-   if(M.mt>0&&(M.mt-=dt)<=0)hero(0);const[x,y]=P0(M.x,M.y),go=M.x!=M.tx||M.y!=M.ty?Math.abs(Math.sin(M.age*14))*4:0;M.g.setAttribute('transform',`translate(${x} ${y+z*.42-go}) scale(${z/74*(M.fx<0?-1:1)} ${z/74})`);M.g.setAttribute('opacity',M.inv&&M.win==null&&Math.sin(M.age*28)>0?.45:1);$('mtime').firstChild.style.width=100-M.gl.length/Math.min(7,2+this.lv)*100+'%'}}];
+   if(M.mt>0&&(M.mt-=dt)<=0)hero(0);const[x,y]=P0(M.x,M.y),go=M.x!=M.tx||M.y!=M.ty?Math.abs(Math.sin(M.age*14))*4:0;M.g.setAttribute('transform',`translate(${x} ${y+z*.42-go}) scale(${z/74*(M.fx<0?-1:1)} ${z/74})`);M.g.setAttribute('opacity',M.inv&&M.win==null&&Math.sin(M.age*28)>0?.45:1);$('mtime').firstChild.style.width=100-M.gl.length/Math.min(7,2+this.lv)*100+'%'}},
+ {n:'Gokarty',i:'gokart',c:'#f2545b',strona:'gokarty.html'}];
 const nextPrize=()=>Object.entries(D).filter(([,d])=>d.need>S.stars).sort((a,b)=>a[1].need-b[1].need)[0];
 function starBox(){const n=nextPrize(),prev=Math.max(0,...Object.values(D).filter(d=>d.need<=S.stars).map(d=>d.need));$('mst').textContent=`Gwiazdki: ${S.stars}`;
  $('mnext').innerHTML=n?pic(n[0]):pic('puchar');$('mtx').textContent=n?`Do następnej nagrody brakuje ${n[1].need-S.stars}`:'Masz już wszystkie nagrody!';$('mbar2').firstChild.style.width=(n?Math.max(4,(S.stars-prev)/(n[1].need-prev)*100):100)+'%'}
 const show=(...on)=>{for(const i of['mtabs','mwin','mgames','mwho','mgo','mhub','mp'])$(i).hidden=!on.includes(i);$('mbar').style.visibility=on.length?'hidden':'';$('mcard').hidden=!on.length;$('mcard').scrollTop=0};
 function mini(){sel=0;$('mini').hidden=false;M=null;mfit();$('mtip').hidden=true;$('mt').textContent='W co gramy?';starBox();cards();
  grupa()}
-const GRP=[['Moja postać',[4,19,0,3,11,16],1,'Wybierz, kim grasz:'],['Bohaterowie',[13,6,5,7,9,1]],['Główkowanie',[10,18,12,17,2,8]],['Nauka',[14,15,16]]];
+const GRP=[['Moja postać',[20,4,19,0,3,11,16],1,'Wybierz, kim grasz:'],['Bohaterowie',[13,6,5,7,9,1]],['Główkowanie',[10,18,12,17,2,8]],['Nauka',[14,15,16]]];
 function grupa(){const t=S.gt||0,G=GRP[t];$('mtabs').innerHTML=GRP.map((q,i)=>`<button data-t="${i}" aria-pressed="${i==t}">${q[0]}</button>`).join('');$('mp').textContent=G[3]||'';
  $('mgames').innerHTML=G[1].filter(i=>!(GM[i].zam&&S.stars<D.zamek.need&&!inZ())).map(i=>{const q=GM[i],h=i==4&&S.tw?'Piętro '+S.tw:S.hs[i]?(i==6?`Poziom ${S.ml||1}`:'Rekord '+S.hs[i]):'Nowa gra';return`<button data-i="${i}" style="background:${q.c}">${pic(q.i,0)}${q.n}<small>${h}</small></button>`}).join('');show('mtabs','mgames',...(G[2]?['mwho','mp']:[]))}
 
-function mstart(i){wczytajGlos();lastG=i;show();mfit();const q=GM[i];M={q,t:q.T,p:0,next:.4,f:[],pop:[],bits:[],mt:0,last:0,k:0,age:0};$('mpts').textContent=0;$('mtip').textContent=q.tip;$('mtip').hidden=false;q.init();beep(440,880,.25);const me=M;requestAnimationFrame(n=>mloop(n,me))}
+let kpend=0;const kf=$('kart');
+function strona(i){lastG=i;kpend=0;cisza();const f=document.createElement('iframe');f.src=`${GM[i].strona}#${who}-${S.mute?1:0}`;f.title=GM[i].n;f.allow='autoplay';kf.replaceChildren(f);kf.hidden=false;f.focus()}
+addEventListener('message',ev=>{const m=ev.data;if(!m||m.domek!==1||ev.source!==kf.firstChild?.contentWindow)return;if(m.gwiazdki>0)kpend+=Math.min(30,Math.floor(+m.gwiazdki)||0);if(m.koniec){kf.replaceChildren();kf.hidden=true;if(kpend){M={p:kpend};mend();$('mgo').textContent='Jeszcze raz'}else mini()}});
+function mstart(i){if(GM[i].strona)return strona(i);wczytajGlos();lastG=i;show();mfit();const q=GM[i];M={q,t:q.T,p:0,next:.4,f:[],pop:[],bits:[],mt:0,last:0,k:0,age:0};$('mpts').textContent=0;$('mtip').textContent=q.tip;$('mtip').hidden=false;q.init();beep(440,880,.25);const me=M;requestAnimationFrame(n=>mloop(n,me))}
 function mloop(n,me){if(M!==me)return;const dt=M.last?Math.min(.05,(n-M.last)/1000):.016;M.last=n;M.age+=dt;if(M.age>3)$('mtip').hidden=true;const T=M.q.T;if(T){M.t-=dt;$('mtime').firstChild.style.width=Math.max(0,M.t/T*100)+'%'}M.next-=dt;
  M.q.tick(dt,T?1-M.t/T:0);if(M!==me)return;M.f=M.f.filter(f=>!f.o||(f.g.remove(),0));
  for(const q of M.pop){q.t-=dt;q.y-=70*dt;q.g.setAttribute('transform',`translate(${q.x} ${q.y})`);if(q.t<=0)q.g.remove()}M.pop=M.pop.filter(q=>q.t>0);
