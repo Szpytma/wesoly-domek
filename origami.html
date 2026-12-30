@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
 <title>Origami</title>
-<meta name="claude:search" content="Origami dla dzieci po polsku: przeciąga się róg kartki, a papier zagina się na ekranie krok po kroku. Osiem figur, od pieska po samolot, które można potem złożyć z prawdziwej kartki. Część gry Wesoły domek. Paper folding for kids.">
+<meta name="claude:search" content="Origami dla dzieci po polsku: przeciąga się róg kartki, a papier zagina się na ekranie krok po kroku. Siedemnaście figur, od pieska po łabędzia, które można potem złożyć z prawdziwej kartki. Część gry Wesoły domek. Paper folding for kids.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="robots" content="noindex">
 <style>
@@ -45,7 +45,7 @@ const HS=(location.hash||'').slice(1).split('-'),cicho=HS[1]=='1',ram=parent!==w
 /* ---------- figury. Krok: A trafia do B, a kartka zagina się dokładnie w połowie drogi między nimi.
    ile: 0 wszystkie warstwy, 1 tylko wierzchnia, 'p' wierzchnia połowa; tyl: zagina się do tyłu; u: zagnij i rozłóż;
    para: to samo po drugiej stronie; wsun: do kieszonki; ob: odwróć całość ---------- */
-const ROMB=[[0,-1],[1,0],[0,1],[-1,0]],KART=[[-.6,-.85],[.6,-.85],[.6,.85],[-.6,.85]],t2=Math.SQRT2-1;
+const ROMB=[[0,-1],[1,0],[0,1],[-1,0]],KWAD=[[-.8,-.8],[.8,-.8],[.8,.8],[-.8,.8]],KART=[[-.6,-.85],[.6,-.85],[.6,.85],[-.6,.85]],t2=Math.SQRT2-1;
 const oko=(x,y,s=1)=>`<ellipse cx="${x}" cy="${y}" rx="${.055*s}" ry="${.07*s}" fill="${I}"/><circle cx="${x+.018*s}" cy="${y-.022*s}" r="${.018*s}" fill="#fff"/>`,kr=(d,c=I,w=.03)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,rum=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx=".07" ry=".045" fill="#ff8fa8" opacity=".75"/>`;
 const F=[
 {n:'Piesek',k:'#c98a52',tr:1,s:ROMB,K:[
@@ -108,13 +108,71 @@ const F=[
  {a:[.3,.6],b:[-.3,.6],tyl:1,t:'Złóż na pół, prawą stronę do tyłu.'},
  {a:[-.5,.6],b:[.24,.6],ile:'p',t:'Skrzydło z przodu zagnij w prawo.'},
  {a:[-.5,.6],b:[.24,.6],tyl:1,t:'Drugie skrzydło zagnij do tyłu. Gotowe!'}],
- fin:k=>`<path d="M0-.85L-.55 .62L-.07 .7Z" fill="${k}"/><path d="M0-.85L.55 .62L.07 .7Z" fill="${mix(k,-.1)}"/><path d="M0-.85L-.07 .7L0 .8L.07 .7Z" fill="${mix(k,-.32)}"/><path d="M-.4 .8V1.05M0 .95V1.2M.4 .8V1.05" stroke="#fff" stroke-width=".035" stroke-linecap="round"/>`,bb:[-.6,-.9,.6,1.25],d:()=>'',dz:'Leci! Z prawdziwej kartki też poleci.',lot:1}];
+ fin:k=>`<path d="M0-.85L-.55 .62L-.07 .7Z" fill="${k}"/><path d="M0-.85L.55 .62L.07 .7Z" fill="${mix(k,-.1)}"/><path d="M0-.85L-.07 .7L0 .8L.07 .7Z" fill="${mix(k,-.32)}"/><path d="M-.4 .8V1.05M0 .95V1.2M.4 .8V1.05" stroke="#fff" stroke-width=".035" stroke-linecap="round"/>`,bb:[-.6,-.9,.6,1.25],d:()=>'',dz:'Leci! Z prawdziwej kartki też poleci.',lot:1},
+{n:'Domek',k:'#f2545b',tr:1,s:KWAD,K:[
+ {a:[0,.8],b:[0,.36],t:'Dolny brzeg zagnij trochę do góry. To będzie płotek.'},
+ {a:[-.8,-.8],b:[0,0],t:'Lewy górny róg zagnij do środka.'},
+ {a:[.8,-.8],b:[0,0],t:'Prawy górny róg też. Jest dach!'}],
+ d:()=>`<rect x="-.11" y=".1" width=".22" height=".26" rx=".03" fill="#8f5c3a"/><circle cx=".06" cy=".24" r=".018" fill="#ffd23f"/>`+[-.5,.32].map(x=>`<rect x="${x}" y=".08" width=".18" height=".18" rx=".03" fill="#8fd4f2" stroke="${I}" stroke-width=".018"/>`+kr(`M${x+.09} .08V.26M${x} .17H${x+.18}`,I,.014)).join('')+'<circle cy="-.38" r=".09" fill="#ffe9a0"/>'+[-.6,-.4,-.2,0,.2,.4,.6].map(x=>kr(`M${x} .4V.54`,'#fff',.03)).join('')+oko(-.41,.17,.5)+oko(.41,.17,.5),dz:'Kto w nim zamieszka?'},
+{n:'Choinka',k:'#4faa5c',tr:1,s:ROMB,K:[
+ {a:[-1,0],b:[0,t2],t:'Lewy róg połóż na środkowej linii.'},
+ {a:[1,0],b:[0,t2],t:'Prawy róg też na środkową linię.'},
+ {a:[0,1],b:[0,2*t2-1],tyl:1,t:'Dolny czubek schowaj do tyłu.'}],
+ p:()=>'<rect x="-.09" y=".38" width=".18" height=".26" rx=".03" fill="#8f5c3a"/>',d:()=>kr('M-.12-.45Q.02-.36 .16-.42M-.24-.1Q0 .06 .27-.06M-.38 .22Q0 .38 .4 .22','#ffe27a',.03)+[[-.08,-.55,'#f2545b'],[.09,-.25,'#4a9be8'],[-.16,-.22,'#ffcf3f'],[.24,.12,'#f2545b'],[-.3,.1,'#ff8fc0'],[0,.18,'#a77be8']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r=".05" fill="${c}"/>`).join('')+'<path transform="translate(0 -1) scale(.014)" d="M0-12L3.500-4 12-4 5 2 8 11 0 6-8 11-5 2-12-4-3.500-4Z" fill="#ffcf3f"/>',dz:'Można nią ozdobić kartkę świąteczną!',bb:[-.6,-1.15,.6,.66]},
+{n:'Lody',k:'#e0a35c',tr:1,s:ROMB,K:[
+ {a:[-1,0],b:[0,-t2],t:'Lewy róg połóż na środkowej linii.'},
+ {a:[1,0],b:[0,-t2],t:'Prawy róg też. To jest wafelek.'},
+ {a:[0,-1],b:[0,-.62],tyl:1,t:'Górny czubek zagnij do tyłu.'}],
+ d:()=>oko(-.13,-.58,.8)+oko(.13,-.58,.8)+kr('M-.07-.5Q0-.43 .07-.5')+[[-.32,-.55,'#ff7fa8'],[.3,-.6,'#4a9be8'],[-.2,-.72,'#ffcf3f'],[.12,-.74,'#6fcf5a'],[0,-.68,'#f2545b']].map(([x,y,c],i)=>`<rect x="${x}" y="${y}" width=".09" height=".03" rx=".015" fill="${c}" transform="rotate(${i*50} ${x} ${y})"/>`).join('')+kr('M-.36-.3L.12 .5M-.12-.3L.22 .3M.12-.3L.32 .02M.36-.3L-.12 .5M.12-.3L-.22 .3M-.12-.3L-.32 .02','#b97a38',.014),dz:'Mniam! Jaki to smak?'},
+{n:'Koperta',k:'#ff9fb8',tr:1,s:ROMB,K:[
+ {a:[-1,0],b:[0,0],t:'Lewy róg zagnij do środka.'},
+ {a:[1,0],b:[0,0],t:'Prawy róg też do środka.'},
+ {a:[0,1],b:[0,-.12],t:'Dolny róg zagnij do góry, trochę za środek.'},
+ {a:[0,-1],b:[0,.12],t:'Górny róg zagnij w dół. Koperta zamknięta!'}],
+ d:()=>'<path transform="translate(0 .06) scale(.011)" d="M0 12C-16 1-13-10-6-10C-2-10 0-7 0-5C0-7 2-10 6-10C13-10 16 1 0 12Z" fill="#f2545b" stroke="#fff" stroke-width="2"/>',dz:'Włóż do środka mały list dla kogoś!'},
+{n:'Królik',k:'#cfc4e8',tr:2,s:ROMB,K:[
+ {a:[0,1],b:[0,-1],t:'Złóż kartkę na pół. Dolny róg na górny róg.'},
+ {a:[0,0],b:[0,-.24],t:'Dolny brzeg zagnij do góry, jak wąski pasek.'},
+ {a:[0,-1],b:[0,-.36],t:'Górny czubek zagnij w dół.'},
+ {a:[-.88,-.12],b:[-.27,-.957],t:'Lewą stronę zagnij do góry. To długie ucho.'},
+ {a:[.88,-.12],b:[.27,-.957],t:'Prawą stronę też do góry. Drugie ucho!'},
+ {ob:1,t:'Odwróć królika na drugą stronę.'},
+ {a:[0,-.12],b:[0,-.32],tyl:1,t:'Dolny czubek schowaj do tyłu.'}],
+ d:()=>oko(-.13,-.5,.8)+oko(.13,-.5,.8)+'<path d="M-.04-.41H.04L0-.36Z" fill="#ff7fa8"/>'+kr('M0-.36V-.33M-.07-.33Q-.035-.28 0-.33Q.035-.28 .07-.33',I,.02)+rum(-.22,-.41)+rum(.22,-.41),dz:'Kic, kic!'},
+{n:'Świnka',k:'#ff9fb8',tr:2,s:ROMB,K:[
+ {a:[0,-1],b:[0,1],t:'Złóż kartkę na pół. Górny róg na dolny róg.'},
+ {a:[-1,0],b:[-.42,.3],t:'Lewy róg zagnij w dół. To jest ucho.'},
+ {a:[1,0],b:[.42,.3],t:'Prawy róg tak samo.'},
+ {a:[0,1],b:[0,.28],t:'Dolny róg zagnij do góry. To będzie ryjek.'},
+ {a:[0,.28],b:[0,.52],ile:2,t:'Czubek ryjka zagnij w dół.'}],
+ d:()=>oko(-.2,.24,.9)+oko(.2,.24,.9)+`<ellipse cx="-.06" cy=".5" rx=".03" ry=".045" fill="#a84a66"/><ellipse cx=".06" cy=".5" rx=".03" ry=".045" fill="#a84a66"/>`+rum(-.36,.36)+rum(.36,.36),dz:'Chrum, chrum!'},
+{n:'Pingwin',k:'#3f4f7a',tr:2,s:ROMB,K:[
+ {a:[-1,0],b:[-.3,.382],t:'Lewy bok zagnij do środka, ale nie do końca. Zostaw biały brzuszek.'},
+ {a:[1,0],b:[.3,.382],t:'Prawy bok zagnij tak samo.'},
+ {a:[0,1],b:[0,.3],tyl:1,t:'Dolny czubek schowaj do tyłu.'},
+ {a:[0,-1],b:[0,-.42],t:'Górny czubek zagnij w dół. To głowa z dziobem.'}],
+ p:()=>'<ellipse cx="-.16" cy=".7" rx=".15" ry=".06" fill="#ff9130"/><ellipse cx=".16" cy=".7" rx=".15" ry=".06" fill="#ff9130"/>',d:()=>'<circle cx="-.09" cy="-.62" r=".055" fill="#fff"/><circle cx=".09" cy="-.62" r=".055" fill="#fff"/>'+oko(-.085,-.615,.55)+oko(.085,-.615,.55)+'<path d="M-.07-.54H.07L0-.42Z" fill="#ff9130"/>',dz:'Lubi ślizgać się po lodzie!',bb:[-.62,-.78,.62,.8]},
+{n:'Motylek',k:'#a77be8',tr:2,s:ROMB,K:[
+ {a:[0,-1],b:[0,1],t:'Złóż kartkę na pół. Górny róg na dolny róg.'},
+ {a:[1,0],b:[-1,0],tyl:1,t:'Złóż jeszcze raz na pół, prawą stronę do tyłu.'},
+ {a:[-1,0],b:[.62,-.42],ile:'p',t:'Skrzydło z przodu zagnij w prawo.'},
+ {a:[-1,0],b:[.62,-.42],tyl:1,t:'Drugie skrzydło zagnij do tyłu. Potem rozłóż oba skrzydła!'}],
+ fin:k=>{const w=m=>`<g transform="scale(${m} 1)"><path d="M.03-.3L.95-.75L.75 .02L.03 .12Z" fill="${mix(k,m>0?-.08:0)}"/><path d="M.03 .02L.75 .02L.42 .62L.03 .3Z" fill="${mix(k,.22)}"/><circle cx=".62" cy="-.38" r=".12" fill="#ffe27a"/><circle cx=".4" cy=".24" r=".08" fill="#fff"/></g>`;return w(1)+w(-1)+`<path d="M0-.38L.07-.1L0 .5L-.07-.1Z" fill="${mix(k,-.4)}"/>`+kr('M-.02-.36Q-.06-.6-.2-.66M.02-.36Q.06-.6 .2-.66',I,.025)+oko(-.03,-.24,.45)+oko(.03,-.24,.45)},bb:[-1,-.8,1,.7],d:()=>'',dz:'Pofrunął na kwiatek!',lot:1},
+{n:'Łabędź',k:'#8fb8e8',tr:3,s:ROMB,K:[
+ {a:[0,-1],b:[t2,0],t:'Górny róg połóż na środkowej linii.'},
+ {a:[0,1],b:[t2,0],t:'Dolny róg też na środkową linię.'},
+ {a:[t2,t2-1],b:[2*Math.SQRT2*Math.sin(3*Math.PI/8)*0+.5307,0],t:'Górny bok zagnij jeszcze raz do linii.'},
+ {a:[t2,1-t2],b:[.5307,0],t:'Dolny bok tak samo.'},
+ {a:[.7,.2],b:[.7,-.2],t:'Złóż na pół, dolną część do góry.'},
+ {a:[-1,0],b:[-.42,-.88],t:'Długi czubek zagnij do góry. To szyja.'},
+ {a:[-.42,-.88],b:[-.62,-.68],rog:1,t:'Sam koniec szyi zagnij w dół. To głowa.'}],
+ p:()=>'<path d="M-.9-.02q.1-.08 .2 0t.2 0 .2 0 .2 0 .2 0 .2 0 .2 0 .2 0 .2 0 .2 0V.26H-.9Z" fill="#3f9fc4"/>',d:()=>'',dz:'Płynie po jeziorze.',bb:[-.85,-.95,1.05,.24]}];
 /* ---------- papier: lista warstw od spodu do wierzchu ---------- */
 const eps=1e-6,lin=k=>{const dx=k.b[0]-k.a[0],dy=k.b[1]-k.a[1],l=Math.hypot(dx,dy);return{x:(k.a[0]+k.b[0])/2,y:(k.a[1]+k.b[1])/2,nx:-dx/l,ny:-dy/l,l:l/2}},od=(p,L)=>(p[0]-L.x)*L.nx+(p[1]-L.y)*L.ny;
 const tnij=(P,L,s)=>{const o=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],u=od(a,L)*s,v=od(b,L)*s;if(u>=-eps)o.push(a);if(u>eps&&v<-eps||u<-eps&&v>eps){const t=u/(u-v);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}return pol(o)>1e-5?o:null};
 const pol=P=>Math.abs(P.reduce((s,a,i)=>{const b=P[(i+1)%P.length];return s+a[0]*b[1]-b[0]*a[1]},0)/2),odb=(p,L,c=-1)=>{const d=od(p,L);return[p[0]+(c-1)*d*L.nx,p[1]+(c-1)*d*L.ny]};
 /* rozdziela warstwy na nieruchome i zaginane */
-function podziel(W,k){const L=lin(k),n=W.length;let zost=k.ile>0?k.ile:k.ile=='p'?Math.floor(n/2):n;const st=[],ru=[];for(let i=n-1;i>=0;i--){const w=W[i],m=zost>0&&tnij(w.p,L,1);if(m||k.ile=='p')zost--;if(m){const r=tnij(w.p,L,-1);ru.unshift({...w,p:m,z:i});if(r)st.unshift({...w,p:r,z:i})}else st.unshift({...w,z:i})}return{L,st,ru}}
+function podziel(W,k){const L=lin(k),n=W.length;let zost=k.ile>0?k.ile:k.ile=='p'?Math.floor(n/2):n;const st=[],ru=[];for(let i=n-1;i>=0;i--){const w=W[i],m=zost>0&&(!k.rog||w.p.some(v=>Math.hypot(v[0]-k.a[0],v[1]-k.a[1])<.03))&&tnij(w.p,L,1);if(m||k.ile=='p')zost--;if(m){const r=tnij(w.p,L,-1);ru.unshift({...w,p:m,z:i});if(r)st.unshift({...w,p:r,z:i})}else st.unshift({...w,z:i})}return{L,st,ru}}
 function zloz(W,k){if(k.ob)return W.map(w=>({p:w.p.map(([x,y])=>[-x,y]),c:!w.c})).reverse();if(k.u)return W;const{L,st,ru}=podziel(W,k),m=ru.map(w=>({p:w.p.map(p=>odb(p,L)),c:!w.c,z:w.z})).reverse();let o;if(k.wsun){o=[];for(const s of st){for(const q of m)if(q.z===s.z)o.push(q);o.push(s)}}else o=k.tyl?[...m,...st]:[...st,...m];o=o.map(({p,c})=>({p,c}));if(k.para)return zloz(o,{...k,para:0,a:[-k.a[0],k.a[1]],b:[-k.b[0],k.b[1]]});return o}
 const po=(f,n)=>{let W=[{p:f.s,c:0}];for(let i=0;i<n;i++)W=zloz(W,f.K[i]);return W};
 /* ---------- rysowanie ---------- */
@@ -127,7 +185,7 @@ let S={z:{},k:{}};try{S={...S,...JSON.parse(localStorage.getItem('origami')||'{}
 const KOL=['#f2545b','#ff9f5a','#ffcf3f','#6fcf5a','#4a9be8','#a77be8','#ff7fa8','#c98a52'];
 let G=null;/* {f,n,W,t:postęp zagięcia,an} */let V=null,VC=null,luda=[];
 const gw=(n)=>`<svg class="ok" viewBox="-14 -14 28 28"><path d="M0-12L3.500-4 12-4 5 2 8 11 0 6-8 11-5 2-12-4-3.500-4Z" fill="${n?'#ffb02e':'#e6dcc8'}"/></svg>`;
-function menu(){cisza();G=null;$('gra').hidden=true;$('menu').hidden=false;$('lista').innerHTML=F.map((f,i)=>`<button data-i="${i}">${gw(S.z[f.n])}${mini(f)}${f.n}<small>${['','łatwe','średnie','trudne'][f.tr]}</small></button>`).join('')}
+function menu(){cisza();G=null;$('gra').hidden=true;$('menu').hidden=false;$('lista').innerHTML=F.map((f,i)=>[f,i]).sort((a,b)=>a[0].tr-b[0].tr).map(([f,i])=>`<button data-i="${i}">${gw(S.z[f.n])}${mini(f)}${f.n}<small>${['','łatwe','średnie','trudne'][f.tr]}</small></button>`).join('')}
 $('lista').onclick=e=>{const b=e.target.closest('button');if(b)start(+b.dataset.i)};
 function start(i){wakeA();lekStart();const f=F[i];G={i,f,n:0,W:po(f,0),t:0};$('menu').hidden=true;$('gra').hidden=false;$('ty').textContent=f.n;VC=null;$('kol').innerHTML=KOL.map(k=>`<button data-k="${k}" aria-label="Kolor papieru" style="background:${k}" aria-pressed="${k==kolor()}"></button>`).join('');krokT()}
 const kolor=()=>S.k[G.f.n]||G.f.k;
@@ -137,7 +195,7 @@ const btn=(id,t,c='')=>`<button class="b ${c}" id="${id}">${t}</button>`;
 function widok(){const f=G.f,K=f.K[G.n],a=ram2(G.W),b=G.n>=f.K.length?(f.bb||a):K?ram2(zloz(G.W,K)):a,m=G.n>=f.K.length?.16:.2,q=[Math.min(a[0],b[0])-m,Math.min(a[1],b[1])-m,Math.max(a[2],b[2])+m,Math.max(a[3],b[3])+m];V=[q[0],q[1],q[2]-q[0],q[3]-q[1]];if(!VC)VC=[...V]}
 function krokT(){const f=G.f,k=f.K[G.n];G.t=0;G.an=null;widok();$('kr').innerHTML=f.K.map((_,i)=>`<i class="${i<G.n?'t':''}"></i>`).join('');
  if(k){const tk=(G.n?'':'Połóż kartkę kolorem do stołu. ')+k.t;$('tx').textContent=tk;$('kol').hidden=false;$('rz').innerHTML=btn('cof','Cofnij')+btn('pok',k.ob?'Odwróć':'Pokaż','s');$('cof').disabled=!G.n;$('cof').onclick=()=>{if(G.an)return;G.n--;G.W=po(f,G.n);ton(420);krokT()};$('pok').onclick=()=>anim(1,1);mow(tk)}
- else{const g=S.z[f.n]?3:[0,5,8,12][f.tr];S.z[f.n]=1;save();doDomku({gwiazdki:g});$('tx').textContent=`${f.n} gotowy! ${f.dz}`.replace(/^(Serduszko) gotowy/,'$1 gotowe').replace(/^(Zakładka potworek) gotowy/,'$1 gotowa');mow($('tx').textContent);$('rz').innerHTML=btn('jesz','Jeszcze raz')+btn('inne','Inna figura','g');$('jesz').onclick=()=>start(G.i);$('inne').onclick=menu;[523,659,784,1047].forEach((q,i)=>setTimeout(()=>ton(q),i*110));G.kon=1;G.lot=0}
+ else{const g=S.z[f.n]?3:[0,5,8,12][f.tr];S.z[f.n]=1;save();doDomku({gwiazdki:g});$('tx').textContent=`${f.n} gotowy! ${f.dz}`.replace(/^(Serduszko) gotowy/,'$1 gotowe').replace(/^(Lody) gotowy/,'$1 gotowe').replace(/^(Zakładka potworek|Choinka|Koperta|Świnka) gotowy/,'$1 gotowa');mow($('tx').textContent);$('rz').innerHTML=btn('jesz','Jeszcze raz')+btn('inne','Inna figura','g');$('jesz').onclick=()=>start(G.i);$('inne').onclick=menu;[523,659,784,1047].forEach((q,i)=>setTimeout(()=>ton(q),i*110));G.kon=1;G.lot=0}
  if(k)G.kon=0;rys()}
 /* zagięcie: część kartki obraca się wokół linii; t=0 płasko, t=1 złożone */
 function rys(){if(!G)return;const f=G.f,k=f.K[G.n],kol=kolor();let s='';const cien='<g opacity=".18" transform="translate(.025 .04)">'+G.W.map(w=>`<path d="M${pk(w.p)}Z" fill="#17404f"/>`).join('')+'</g>';
@@ -146,7 +204,7 @@ function rys(){if(!G)return;const f=G.f,k=f.K[G.n],kol=kolor();let s='';const ci
  else{const ks=[k];if(k.para)ks.push({...k,a:[-k.a[0],k.a[1]],b:[-k.b[0],k.b[1]]});let st=G.W,ru=[];for(const q of ks){const d=podziel(st.map(({p,c})=>({p,c})),{...q});st=d.st;ru.push(d)}const c=Math.cos(G.t*Math.PI),wz=Math.sin(G.t*Math.PI)*.12;const rR=ru.map(({L,ru})=>{let M=ru.map(w=>({c:c<0?!w.c:w.c,p:w.p.map(p=>{const d=od(p,L),q=odb(p,L,c);return[q[0]+(q[0]-L.x)*wz*d,q[1]+(q[1]-L.y)*wz*d]})}));if(c<0)M.reverse();return M.map(w=>war(w,kol,-.16*Math.sin(G.t*Math.PI))).join('')}).join(''),sR=st.map(w=>war(w,kol)).join('');
   s=cien+(k.tyl||k.wsun&&G.t>.93?rR+sR:sR+rR);
   if(G.n&&f.K[G.n-1].u||k.u&&G.t<.5&&G.byl)s+=`<path d="M0-.85V.85" stroke="#9a8f9f" stroke-width=".012" stroke-dasharray=".04 .03"/>`;
-  if(!G.an){const L=ru[0].L,a=1.3,r=Math.max(V[2],V[3])*.035,cx=(k.a[0]+k.b[0])/2,cy=(k.a[1]+k.b[1])/2,dx=k.b[0]-k.a[0],dy=k.b[1]-k.a[1],kx=cx-dy*.22,ky=cy+dx*.22;let z=[];for(const w of G.W)for(let i=0;i<w.p.length;i++){const p=w.p[i],q=w.p[(i+1)%w.p.length],u=od(p,L),v=od(q,L);if(u*v<=0&&Math.abs(u-v)>eps){const t=u/(u-v),x=p[0]+(q[0]-p[0])*t,y=p[1]+(q[1]-p[1])*t;z.push([-(x-L.x)*L.ny+(y-L.y)*L.nx,x,y])}}z.sort((a,b)=>a[0]-b[0]);if(z.length){const A=z[0],B=z.at(-1);for(const m of k.para?[1,-1]:[1])s+=`<path d="M${A[1]*m} ${A[2]}L${B[1]*m} ${B[2]}" stroke="${I}" stroke-width=".018" stroke-dasharray=".05 .04" stroke-linecap="round"/>`}
+  if(!G.an){const L=ru[0].L,a=1.3,r=Math.max(V[2],V[3])*.035,cx=(k.a[0]+k.b[0])/2,cy=(k.a[1]+k.b[1])/2,dx=k.b[0]-k.a[0],dy=k.b[1]-k.a[1],kx=cx-dy*.22,ky=cy+dx*.22;let z=[];for(const w of ru[0].ru.map(q=>G.W[q.z]))for(let i=0;i<w.p.length;i++){const p=w.p[i],q=w.p[(i+1)%w.p.length],u=od(p,L),v=od(q,L);if(u*v<=0&&Math.abs(u-v)>eps){const t=u/(u-v),x=p[0]+(q[0]-p[0])*t,y=p[1]+(q[1]-p[1])*t;z.push([-(x-L.x)*L.ny+(y-L.y)*L.nx,x,y])}}z.sort((a,b)=>a[0]-b[0]);if(z.length){const A=z[0],B=z.at(-1);for(const m of k.para?[1,-1]:[1])s+=`<path d="M${A[1]*m} ${A[2]}L${B[1]*m} ${B[2]}" stroke="${I}" stroke-width=".018" stroke-dasharray=".05 .04" stroke-linecap="round"/>`}
    if(G.t<.05)s+=`<path d="M${k.a}Q${kx} ${ky} ${k.b}" fill="none" stroke="#f2545b" stroke-width="${r*.42}" stroke-linecap="round" stroke-dasharray="${r*1.1} ${r}"/>`;
    s+=`<circle cx="${k.b[0]}" cy="${k.b[1]}" r="${r*1.25}" fill="#fff" fill-opacity=".5" stroke="#f2545b" stroke-width="${r*.35}"/>`;const c2=Math.cos(G.t*Math.PI),p=odb(k.a,L,c2);s+=`<circle class="${G.t?'':'pu'}" cx="${p[0]}" cy="${p[1]}" r="${r}" fill="#f2545b" stroke="#fff" stroke-width="${r*.3}"/>`}}
  $('pole').innerHTML=`<svg viewBox="${VC.join(' ')}" preserveAspectRatio="xMidYMid meet">${s}</svg>`+(G.kon&&luda[1]?`<img id="lud" src="${luda[1]}" alt="">`:'')}
