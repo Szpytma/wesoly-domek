@@ -69,7 +69,7 @@ button{cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;touch-ac
 <script>
 {
 const $=i=>document.getElementById(i),los=a=>a[Math.floor(Math.random()*a.length)],esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-const HS=(location.hash||'').slice(1).split('-'),ja=Math.min(10,+HS[0]||0),cicho=HS[1]=='1',ram=parent!==window,doDomku=m=>{if(ram)try{parent.postMessage({domek:1,...m},'*')}catch{}};
+const HS=(location.hash||'').slice(1).split('-'),ja0=+HS[0]||0,ja=ja0>10?0:ja0,cicho=HS[1]=='1',ram=parent!==window,doDomku=m=>{if(ram)try{parent.postMessage({domek:1,...m},'*')}catch{}};
 /* ---------- postacie: imię, kto to, czy dziewczynka ---------- */
 const PO=[['Lala','dziewczynka',1],['Wujek','wesoły wujek',0],['Rudzik','rudy kotek',0],['Malinka','mała króliczka',1],['Miodek','brązowy miś',0],['Kumka','zielona żabka',1],['Różyczka','księżniczka',1],['Chrupek','uśmiechnięty rekin',0],['Fiki','sprytna małpka',1],['Węgielek','czarny kotek',0],['Szarak','szary królik',0]];
 const kol=[ja,...PO.keys()].filter((v,i,a)=>a.indexOf(v)==i);
@@ -102,7 +102,7 @@ const ZK={tort:['Wielkie przyjęcie',(h,p,o)=>'Wieczorem było wielkie przyjęci
 /* ---------- obrazki z domku ---------- */
 let C=[],R={};const DU=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s),tym=(c,t)=>`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="394" viewBox="0 0 100 197"><rect x="24" y="80" width="52" height="112" rx="24" fill="${c}"/><circle cx="50" cy="60" r="36" fill="${c}"/><circle cx="38" cy="58" r="5" fill="#40304f"/><circle cx="62" cy="58" r="5" fill="#40304f"/></svg>`;
 PO.forEach((_,i)=>{const u=DU(tym(['#ffb35c','#8fc7ff','#ff9f5a','#e9c9ff','#b98058','#7ccf5a','#ff8fc0','#7d9cc4','#c98a5a','#77768a','#b5b5c2'][i]));C[i]=[u,u,u]});
-addEventListener('message',ev=>{const b=ev.data?.bajka;if(ev.source!==parent||!b||!Array.isArray(b.c))return;b.c.forEach((a,i)=>C[i]=a.map(s=>DU(String(s))));for(const k in b.d)R[k]={u:DU(String(b.d[k][0])),w:+b.d[k][1],h:+b.d[k][2]};odsw()});
+addEventListener('message',ev=>{const b=ev.data?.bajka;if(ev.source!==parent||!b||!Array.isArray(b.c))return;b.c.forEach((a,i)=>C[i]=a.map(s=>DU(String(s))));if(Array.isArray(b.wl))b.wl.slice(0,20).forEach((n,i)=>{n=String(n).slice(0,14)||'Nowa postać';PO[11+i]=[esc(n),esc(n),/a$|ć$/i.test(n)?1:0];if(!kol.includes(11+i))ja0==11+i?kol.unshift(11+i):kol.push(11+i)});for(const k in b.d)R[k]={u:DU(String(b.d[k][0])),w:+b.d[k][1],h:+b.d[k][2]};odsw()});
 /* ---------- półka ---------- */
 let L=[];try{L=JSON.parse(localStorage.getItem('bajki')||'[]')||[]}catch{}if(!Array.isArray(L))L=[];const save=()=>{try{localStorage.setItem('bajki',JSON.stringify(L))}catch{}};
 let K=null,nr=0,ed=0,zazn=-1,W=null,widok='polka';
@@ -125,7 +125,7 @@ $('kar').onclick=e=>{const b=e.target.closest('button[data-o]');if(!b)return;con
 $('wst').onclick=()=>{if(W.k==0)polka();else{W.k--;krokW()}};
 $('los').onclick=()=>{ton(700);if(W.k>=6){W.h=null;W.k=0}for(let k=W.k;k<6;k++){const o=opc(k);W[KL[k]]=los(o);if(k<2)W['n'+KL[k]]=''}W.k=6;krokW()};
 /* ---------- układanie bajki ---------- */
-function uloz(){const os=(i,n)=>({n:(n||PO[i][0]).replace(/^./,c=>c.toUpperCase()),q:(m,z)=>PO[i][2]?z:m,kto:PO[i][1],f:PO[i][2]}),h=os(W.h,W.nh),p=os(W.p,W.np),o=(m,z)=>h.f&&p.f?z:m,mi=MI[W.m],r=RZ[W.r],g=PG[W.g],z=ZK[W.z],H='c'+W.h,P='c'+W.p,b=W.m;
+function uloz(){const os=(i,n)=>({n:(n||PO[i][0]).replace(/^./,c=>c.toUpperCase()),q:(m,z)=>PO[i][2]?z:m,kto:i>10?(PO[i][2]?'wesoła bohaterka':'wesoły bohater'):PO[i][1],f:PO[i][2]}),h=os(W.h,W.nh),p=os(W.p,W.np),o=(m,z)=>h.f&&p.f?z:m,mi=MI[W.m],r=RZ[W.r],g=PG[W.g],z=ZK[W.z],H='c'+W.h,P='c'+W.p,b=W.m;
  const hp=(x1,x2,m1=0,m2=0)=>[[H,x1,278,136,0,m1],[P,x2,274,130,1,m2]],wr=R[W.r]||{w:1,h:1},rh=Math.min(92,92*wr.h/wr.w),rz=(x,y=280)=>[W.r,x,y,rh,0,0],ps=g.s?[g.i,g.s.po?200:318,g.s.gora?96:g.s.po?176:g.i=='ufo'?250:276,g.s.h,1,0]:null,sz=g.sz?1:0;
  const S1=los([`Dawno, dawno temu, a może wczoraj, ${h.n} ${h.q('obudził','obudziła')} się bardzo wcześnie. „Dziś będzie przygoda!”, ${h.q('zawołał','zawołała')} ${h.n}. I od razu ${h.q('pobiegł','pobiegła')} po ${h.q('swoje','swoje')} buty.`,`Był sobie raz piękny poranek. ${h.n} ${h.q('wyjrzał','wyjrzała')} przez okno, a tam ${p.n} ${p.q('stał','stała')} na jednej nodze i ${p.q('wołał','wołała')}: „Chodź na przygodę!”`,`Czy znasz tę historię? ${h.n} i ${p.n} najbardziej na świecie ${o('lubili','lubiły')} przygody. I naleśniki. Ale tego dnia ${o('wybrali','wybrały')} przygodę.`]);
  const S2=`${h.n} i ${p.n} ${o('poszli','poszły')} ${mi[0]}. ${los(mi[2])}`,S3=los([`${W.m=='kosmos'?'Na małej planecie':'Po drodze'} ${p.n} ${p.q('zauważył','zauważyła')} ${r[1]}. ${r[3]} „Zabierzmy to ze sobą, na pewno się przyda!”, ${p.q('powiedział','powiedziała')} ${p.n}.`,`„Patrz, co mam!”, ${h.q('zawołał','zawołała')} ${h.n} i ${h.q('pokazał','pokazała')} ${r[1]}. ${r[3]}`]),S6=los([`„Mam pomysł!”, ${h.q('zawołał','zawołała')} ${h.n} i ${h.q('wrócił','wróciła')} ${/^st/.test(r[2])?'ze':'z'} ${r[2]}. ${r[4]}`,`Wtedy ${p.n} ${p.q('klepnął','klepnęła')} się w czoło: „Przecież nie jesteśmy z pustymi rękami!” ${r[4]}`]);
