@@ -469,7 +469,7 @@ const els=new Map();
 function bg(){const w=WL[R().w],sky=w[1]=='sky';$('df').innerHTML=pat('pw',w)+fpat('pf',FL[R().f])+'<radialGradient id="gl"><stop offset="0" stop-color="#ffe98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffe98a" stop-opacity="0"/></radialGradient>';
  $('bg').innerHTML=r(-440,-300,1280,FY+300,0,'url(#pw)')+(sky?'<g id="zn"></g>'+e(80,FY+10,150,70,'#b9efc0')+e(330,FY+10,140,50,'#a3e6a4')+e(-190,FY+10,170,56,'#a3e6a4')+e(570,FY+10,170,74,'#b9efc0'):r(-440,FY-14,1280,14,0,'#fff'))+r(-440,FY,1280,150,0,'url(#pf)');try{niebo()}catch{}}
 /* na węższym ekranie rzeczy z boków pokazują się przy krawędzi */
-const sx=a=>{const q=root(a);return a.x+Math.max(24-LX,Math.min(376+LX,q.x))-q.x};
+const sx=a=>{const q=root(a);const d=D[q.t],m=drags.has&&[...drags.values()].some(o=>o.a==q)?24:Math.min(d.w*(q.s||1)*(d.s||1)/2+3,197);return a.x+Math.max(m-LX,Math.min(400-m+LX,q.x))-q.x};
 function put(a,g){const d=D[a.t],s=(a.s||1)*(d.s||1),mm=TM.get(a.id),k=JSON.stringify([a.c,a.on,!!a.p,a.w,a.in,a.pic,mm]);
  g.style.transform=`translate(${sx(a)}px,${a.y}px) scale(${a.f?-s:s},${s})`;
  if(g.dataset.k!==k){g.dataset.k=k;const c=a.c!=null?PAL[a.c]:[d.a,d.b];g.style.setProperty('--a',c[0]);g.style.setProperty('--b',c[1]);
@@ -509,7 +509,7 @@ function gate(a){if(!D[a.t].who)return false;const c=a.y-60,o=R().i.find(o=>o.t=
 const kids=a=>R().i.filter(b=>b.p==a.id).flatMap(b=>[b,...kids(b)]);
 const loc=ev=>{const m=svg.getScreenCTM().inverse();return[ev.clientX*m.a+m.e,ev.clientY*m.d+m.f]};
 function move(a,x,y){const dx=x-a.x,dy=y-a.y;for(const b of[a,...kids(a)]){b.x+=dx;b.y+=dy}}
-function settle(a){const d=D[a.t],s=(a.s||1)*(d.s||1),half=Math.min(d.w*s/2,150)*.6;delete a.p;delete a.r;let x=Math.max(half-LX,Math.min(400+LX-half,a.x)),y=a.y;
+function settle(a){const d=D[a.t],s=(a.s||1)*(d.s||1),half=Math.min(d.w*s/2+3,197);delete a.p;delete a.r;let x=Math.max(half-LX,Math.min(400+LX-half,a.x)),y=a.y;
  if(d.wall)y=Math.max(d.h*s-EX,Math.min(FY-16,y));
  else if(d.rug)y=Math.max(FY+44*s,Math.min(496,y));
  else{let best=null;if(d.small){const own=new Set(kids(a).map(b=>b.id));
