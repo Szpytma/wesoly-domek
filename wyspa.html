@@ -27,13 +27,14 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 #pasek::-webkit-scrollbar{display:none}
 #pasek button{flex:none;width:58px;height:58px;border-radius:16px;background:var(--milk);touch-action:pan-x;padding:6px}
 #pasek button[aria-pressed=true]{background:var(--sun);box-shadow:0 0 0 4px #fff}
+@keyframes cel{0%,100%{box-shadow:0 0 0 3px #f2545b}50%{box-shadow:0 0 0 8px rgba(242,84,91,.55)}}.cel{animation:cel 1.1s infinite}#zad img{width:34px;height:34px;vertical-align:middle;margin:-4px 8px -4px -4px}
 #pasek canvas{position:static;width:46px;height:46px;border-radius:9px}
 #tryb{position:fixed;right:12px;bottom:92px;display:grid;gap:10px;justify-items:end}
 #tryb button{touch-action:none;height:64px;min-width:58px;border-radius:29px;padding:0 18px 0 14px;display:flex;align-items:center;gap:8px;background:var(--milk);font-weight:800;font-size:19px;box-shadow:0 4px 0 rgba(64,48,79,.3)}
 #tryb svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 #tryb [aria-pressed=true]{background:var(--sun)}
 #skok{width:76px;height:76px;padding:0!important;justify-content:center;border-radius:50%!important}
-#zad{position:fixed;left:10px;top:68px;background:var(--sun);border-radius:18px;padding:6px 14px;font-weight:800;pointer-events:none;max-width:70vw}#tryb button.w{transform:translateY(3px);box-shadow:none}
+#zad{position:fixed;left:10px;top:68px;background:var(--sun);border-radius:18px;padding:6px 14px;font-weight:800;pointer-events:none;max-width:calc(100vw - 20px)}#tryb button.w{transform:translateY(3px);box-shadow:none}
 #joy{position:fixed;left:16px;bottom:96px;width:128px;height:128px;border-radius:50%;background:rgba(255,248,234,.45);border:4px solid rgba(255,248,234,.75);touch-action:none}
 #joy i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:var(--milk);box-shadow:0 3px 0 rgba(64,48,79,.3)}
 #info{position:fixed;left:50%;top:112px;transform:translateX(-50%);width:max-content;max-width:min(88vw,430px);background:var(--milk);border-radius:22px;padding:10px 18px;text-align:center;font-weight:800;pointer-events:none}
@@ -172,7 +173,8 @@ function poloz(x,y,z){if(G.sel==20&&!pelny(bl(x,y-1,z))){info('Kwiatek musi rosn
 /* ---------- zadania ---------- */
 const ZA=[['Postaw 5 klocków','b',5],['Znajdź 2 kryształy','k',2],['Posadź 3 kwiatki','f',3],['Stuknij 3 zwierzaki','z',3],['Włącz noc i postaw lampkę','n',1],['Wejdź na szczyt góry','g',1],['Zbierz 10 klocków','d',10],['Zbuduj coś z 40 klocków','b',40],['Dojdź na wyspę w chmurach','c',1],['Znajdź wszystkie kryształy','k',12]];let szczyt=14;
 function zad(t,n=1){const z=ZA[S.m||0];if(!z||z[1]!=t)return;S.c=t=='k'?G.zeb.size:(S.c||0)+n;if(S.c>=z[2]){S.m=(S.m||0)+1;S.c=0;const g=z[2]>9?8:4;doDomku({gwiazdki:g});info(`Zadanie wykonane! Gwiazdki: ${g}.`,2.5);[660,880,1100].forEach((f,i)=>setTimeout(()=>bip(f,f*1.2,.16),i*90));const q=ZA[S.m];if(q&&q[1]=='k')zad('k')}save();rysZad()}
-const rysZad=()=>{const z=ZA[S.m||0];$('zad').innerHTML=z?`${z[0]}${z[2]>1?` <b>${S.c||0}/${z[2]}</b>`:''}`:'Wszystko zrobione! Buduj, co chcesz.'};
+const CEL={n:13,f:20};let celB=0;
+const rysZad=()=>{const z=ZA[S.m||0],c=z&&CEL[z[1]]||0,p=$('pasek').querySelector(`[data-b="${c}"]`);for(const b of $('pasek').children)b.classList.toggle('cel',b==p);$('noc').classList.toggle('cel',!!z&&z[1]=='n'&&!G.noc);if(p&&c!=celB)$('pasek').scrollLeft=p.offsetLeft-$('pasek').clientWidth/2+29;celB=c;$('zad').innerHTML=(p?`<img src="${p.firstChild.toDataURL()}" alt="">`:'')+(z?`${z[0]}${z[2]>1?` <b>${S.c||0}/${z[2]}</b>`:''}`:'Wszystko zrobione! Buduj, co chcesz.')};
 /* ---------- ruch ---------- */
 const joy=[0,0],kl={};
 const dno=(x,z)=>{x=Math.floor(x);z=Math.floor(z);for(let y=Math.min(NY-1,Math.floor(G.y));y>=0;y--)if(bl(x,y,z))return 1;return 0};
@@ -214,9 +216,10 @@ function size(){const d=Math.min(G.dp,devicePixelRatio||1);W=cv.clientWidth;H=cv
 const licz=()=>$('kn').textContent=`${G.zeb.size}/12`,tryb=t=>{G.tr=t;$('kladz').setAttribute('aria-pressed',!t);$('zbier').setAttribute('aria-pressed',!!t)};
 $('pasek').innerHTML=WYB.map(b=>`<button data-b="${b}" aria-label="${B[b][0]}" aria-pressed="${b==G.sel}"><canvas width="92" height="92"></canvas></button>`).join('');
 for(const b of $('pasek').children){const g=b.firstChild.getContext('2d'),q=B[+b.dataset.b],k=i=>[i%8*TS,(i>>3)*TS,TS,TS],sc=(i,m,j)=>{g.setTransform(...m);g.drawImage(at,...k(i),0,0,1,1);g.fillStyle=`rgba(64,48,79,${j})`;g.fillRect(0,0,1,1)};if(q[4]==2)g.drawImage(at,...k(q[1]),0,0,92,92);else{sc(q[1],[42,-21,42,21,4,25],0);sc(q[2],[42,21,0,44,4,25],.1);sc(q[2],[42,-21,0,44,46,46],.2)}}
+celB=0;rysZad();
 $('pasek').onclick=e=>{const b=e.target.closest('button');if(!b)return;wake();G.sel=+b.dataset.b;for(const q of $('pasek').children)q.setAttribute('aria-pressed',q==b);tryb(0);bip(480,620,.08);info(B[G.sel][0],1.1)};
 for(const[i,t]of[['kladz',0],['zbier',1]]){const b=$(i);let h=0;const st=()=>{clearInterval(h);b.classList.remove('w')};b.onpointerdown=e=>{e.preventDefault();wake();st();tryb(t);b.classList.add('w');try{b.setPointerCapture(e.pointerId)}catch{}akcja(t);h=setInterval(()=>akcja(t),300)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=st;b.onkeydown=e=>{if(e.key=='Enter'){tryb(t);akcja(t)}}}
-$('noc').onclick=()=>{wake();G.noc=G.noc?0:1;if(G.noc&&w.some((b,i)=>b==13&&S.e[i]==13))zad('n');$('noc').setAttribute('aria-pressed',!!G.noc);bip(G.noc?500:300,G.noc?300:500,.25)};
+$('noc').onclick=()=>{wake();G.noc=G.noc?0:1;if(G.noc&&w.some((b,i)=>b==13&&S.e[i]==13))zad('n');$('noc').setAttribute('aria-pressed',!!G.noc);rysZad();bip(G.noc?500:300,G.noc?300:500,.25)};
 $('cof').onclick=()=>{const q=G.his.pop();if(!q)return;wake();const[i,b]=q;ustaw(i%NX,(i/(NX*NZ))|0,((i/NX)|0)%NZ,b,0);if(zder(G.x,G.y,G.z))while(zder(G.x,G.y,G.z)&&G.y<NY+2)G.y+=.5;bip(500,380,.1)};
 $('nowa').onclick=()=>$('okno').hidden=false;$('nie').onclick=()=>$('okno').hidden=true;$('tak').onclick=()=>{S={z:1+Math.floor(Math.random()*1e6),e:{},k:[],n:0,m:0,c:0};G.zeb=new Set();G.his=[];rysZad();$('okno').hidden=true;swiat();for(const k of kaw)k.br=1;ost=0;naStart();zwm.forEach(zwNa);licz();save();info('Nowa wyspa i nowe zadania!',3)};
 $('dom').hidden=!ram;$('dom').onclick=()=>{clearTimeout(zapT);try{localStorage.setItem('wyspa1',JSON.stringify(S))}catch{}doDomku({koniec:1})};
