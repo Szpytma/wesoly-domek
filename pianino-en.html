@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Little piano</title>
+<meta name="claude:search" content="Piano learning game for children.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Baloo 2';font-weight:600;font-display:swap;src:url(fonts/baloo-2-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Baloo 2';font-weight:600;font-display:swap;src:url(fonts/baloo-2-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(fonts/baloo-2-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(fonts/baloo-2-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light;--ink:#40304f;--milk:#fff8ea;--sun:#ffd23f;--night:#3b2f73;--coral:#f2545b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:600 17px/1.3 "Baloo 2",ui-rounded,"Arial Rounded MT Bold",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+#menu{height:100%;overflow:auto;padding:14px 14px 24px}
+#menu>div{max-width:860px;margin:0 auto;display:grid;gap:12px}
+header{display:flex;align-items:center;gap:12px;color:#fff}
+header h1{margin:0;flex:1;font-size:clamp(32px,8vw,48px);line-height:1.05;font-weight:800}
+header img{height:92px;width:70px;object-fit:contain}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:#5a4b9c;border-radius:20px;padding:5px}
+.seg button{min-height:46px;border-radius:16px;background:none;color:#fff;font-weight:800;line-height:1.1;padding:4px 6px}
+.seg [aria-pressed=true]{background:var(--sun);color:var(--ink)}
+#opis{margin:0;color:#e5dcff;text-align:center;min-height:1.3em}
+#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+#lista button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;text-align:left;background:var(--milk);border-radius:20px;padding:10px 14px;min-height:66px}
+#lista i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:20px;color:#fff}
+#lista b{display:block;font-size:19px;line-height:1.1;font-weight:800}#lista small{font-size:14px}
+#lista svg{width:66px;height:22px}
+.wide{min-height:58px;border-radius:20px;font-size:20px;font-weight:800;background:#3fc1c9;color:#fff}
+#gra{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+#bar{display:flex;gap:8px;align-items:center;padding:8px 10px}
+#bar button{height:46px;min-width:46px;border-radius:23px;background:var(--milk);padding:0 14px;font-weight:800;display:grid;place-items:center}
+#bar svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#tyt{flex:1;color:#fff;font-weight:800;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+#post{height:10px;margin:0 12px 6px;border-radius:5px;background:#5a4b9c;overflow:hidden}#post i{display:block;height:100%;width:0;background:var(--sun);border-radius:5px}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#okno{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(40,30,80,.6);overflow:auto}
+#okno>div{width:100%;max-width:400px;background:var(--sun);border-radius:30px;padding:20px;display:grid;gap:10px;text-align:center}
+#okno h2{margin:0;font-size:32px;line-height:1.05;font-weight:800}#okno p{margin:0}#okno img{height:130px;margin:0 auto}
+#okno svg{width:190px;height:60px;margin:0 auto}
+.b1{min-height:56px;border-radius:20px;background:var(--coral);color:#fff;font-size:20px;font-weight:800}.b2{min-height:50px;border-radius:18px;background:var(--milk);font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#lista h3{grid-column:1/-1;margin:8px 4px 0;font-size:19px;color:#ffd23f}
+</style></head><body>
+<main id="menu"><div>
+ <header><img id="lud" alt="" hidden><h1>Little piano</h1><button class="b2" id="dom" style="padding:0 18px;color:var(--ink)">To the house</button></header>
+ <div class="seg" id="tryb" role="group" aria-label="How to play"></div>
+ <p id="opis"></p>
+ <div class="seg" id="tempo" role="group" aria-label="Tempo"></div><div id="lista"></div>
+ <button class="wide" id="wolne">Free play</button>
+ <div class="seg" id="nazwy" role="group" aria-label="Note names"></div>
+ 
+</div></main>
+<section id="gra" hidden>
+ <div id="bar"><button id="wyj" aria-label="Back to songs"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div id="tyt"></div><button id="posl">Listen</button><button id="mik" aria-pressed="false" aria-label="Listen to a real piano"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+ <div id="post"><i></i></div>
+ <div style="position:relative;min-height:0"><canvas id="c" aria-label="Piano keyboard"></canvas></div>
+</section>
+<div id="okno" hidden><div><img id="lud2" alt="" hidden><h2 id="ot"></h2><div id="og"></div><p id="op"></p><button class="b1" id="o1"></button><button class="b2" id="o2"></button></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),INK='#40304f',calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* ---------- nuty ---------- */
+const PC={C:0,D:2,E:4,F:5,G:7,A:9,H:11},KOL=['#f2545b','#d14a8a','#ff9130','#c97a1e','#e8b400','#5bbf4a','#3b9549','#2aa9a0','#2f7fb5','#3f7de0','#5a55c9','#9b6be0'];
+/* zapis: nuta, oktawa, długość w ćwierćnutach; „-” to pauza */
+const cz=t=>{let b=0;const L=[];for(const x of t.trim().split(/\s+/)){if(x=='|')continue;const m=/^([A-H]|-)(#?)(\d?):?([\d.]*)$/.exec(x),d=+(m[4]||1);if(m[1]!='-')L.push({m:12*(+(m[3]||4)+1)+PC[m[1]]+(m[2]?1:0),b,d});b+=d}return L};
+const PIO=[
+ {n:'First five notes',o:'a warm-up',p:1,r:1,t:104,h:'C C G C C G C C',s:'C D E F | G:2 G:2 | G F E D | C:2 C:2 | C E D F | E G F D | C E G E | C:4'},
+ {n:'Mary Had a Little Lamb',o:'folk tune',p:1,r:1,t:126,h:'C C G C C C G C',s:'E D C D | E E E:2 | D D D:2 | E G G:2 | E D C D | E E E E | D D E D | C:4'},
+ {n:'Ode to Joy',o:'Ludwig van Beethoven',p:1,r:1,t:126,h:'C G C G C G C C G G G G C G C C',s:'E E F G | G F E D | C C D E | E:1.5 D:0.5 D:2 | E E F G | G F E D | C C D E | D:1.5 C:0.5 C:2 | D D E C | D E:0.5 F:0.5 E C | D E:0.5 F:0.5 E D | C D G3:2 | E E F G | G F E D | C C D E | D:1.5 C:0.5 C:2'},
+ {n:'Row, Row, Row Your Boat',o:'folk tune',g:'dz',p:1,t:200,tk:6,h:'C C C C C C G C',s:'C:3 C:3 | C:2 D:1 E:3 | E:2 D:1 E:2 F:1 | G:6 | C5 C5 C5 G G G | E E E C C C | G:2 F:1 E:2 D:1 | C:6'},
+ {n:'This Old Man',o:'folk tune',g:'dz',p:1,t:132,bit:1,h:'C C F G C C G C',s:'G E G:2 | G E G:2 | A G F E | D E F E:0.5 F:0.5 | G C C:0.5 C:0.5 C | C:0.5 D:0.5 E:0.5 F:0.5 G:2 | G D D F | E D C:2'},
+ {n:'Yankee Doodle',o:'folk tune',g:'dz',p:2,t:144,bit:1,h:'C C C G C F G C C C C G C F G C',s:'C C D E | C E D G3 | C C D E | C:2 H3:2 | C C D E | F E D C | H3 G3 A3 H3 | C:2 C:2 | C C D E | C E D G3 | C C D E | C:2 H3:2 | C C D E | F E D C | H3 G3 A3 H3 | C:2 C:2'},
+ {n:'Pop Goes the Weasel',o:'folk tune',g:'dz',p:2,t:208,tk:6,h:'C C C C C C F C',s:'C:2 C:1 D:2 D:1 | E G E C:3 | C:2 C:1 D:2 D:1 | E:3 C:3 | C:2 C:1 D:2 D:1 | E G E C:3 | A:3 D:2 F:1 | E:3 C:3'},
+ {n:'Twinkle, Twinkle, Little Star',o:'French tune',p:2,t:116,h:'C F F G C G C G C F F C',s:'C C G G | A A G:2 | F F E E | D D C:2 | G G F F | E E D:2 | G G F F | E E D:2 | C C G G | A A G:2 | F F E E | D D C:2'},
+ {n:'London Bridge',o:'folk tune',p:2,t:126,h:'C C G C C C G C',s:'G:1.5 A:0.5 G F | E F G:2 | D E F:2 | E F G:2 | G:1.5 A:0.5 G F | E F G:2 | D:2 G:2 | E C:3'},
+ {n:'Frère Jacques',o:'French tune',p:2,t:126,h:'C C C C C C C C',s:'C D E C | C D E C | E F G:2 | E F G:2 | G:0.5 A:0.5 G:0.5 F:0.5 E C | G:0.5 A:0.5 G:0.5 F:0.5 E C | C G3 C:2 | C G3 C:2'},
+ {n:'Jingle Bells',o:'James Pierpont, 1857',p:2,t:152,bit:1,h:'C C C C F C G G C C C C F C G C',s:'E E E:2 | E E E:2 | E G C:1.5 D:0.5 | E:4 | F F F:1.5 F:0.5 | F E E E:0.5 E:0.5 | E D D E | D:2 G:2 | E E E:2 | E E E:2 | E G C:1.5 D:0.5 | E:4 | F F F:1.5 F:0.5 | F E E E:0.5 E:0.5 | G G F D | C:4'},
+ {n:'Für Elise',o:'Ludwig van Beethoven',p:3,t:108,s:'E5:0.5 D#5:0.5 | E5:0.5 D#5:0.5 E5:0.5 H4:0.5 D5:0.5 C5:0.5 | A4:1.5 C4:0.5 E4:0.5 A4:0.5 | H4:1.5 E4:0.5 G#4:0.5 H4:0.5 | C5:1.5 E4:0.5 E5:0.5 D#5:0.5 | E5:0.5 D#5:0.5 E5:0.5 H4:0.5 D5:0.5 C5:0.5 | A4:1.5 C4:0.5 E4:0.5 A4:0.5 | H4:1.5 E4:0.5 C5:0.5 H4:0.5 | A4:1.5 H4:0.5 C5:0.5 D5:0.5 | E5:1.5 G4:0.5 F5:0.5 E5:0.5 | D5:1.5 F4:0.5 E5:0.5 D5:0.5 | C5:1.5 E4:0.5 D5:0.5 C5:0.5 | H4:1.5 E4:0.5 E5:0.5 D#5:0.5 | E5:0.5 D#5:0.5 E5:0.5 H4:0.5 D5:0.5 C5:0.5 | A4:1.5 C4:0.5 E4:0.5 A4:0.5 | H4:1.5 E4:0.5 G#4:0.5 H4:0.5 | C5:1.5 E4:0.5 E5:0.5 D#5:0.5 | E5:0.5 D#5:0.5 E5:0.5 H4:0.5 D5:0.5 C5:0.5 | A4:1.5 C4:0.5 E4:0.5 A4:0.5 | H4:1.5 E4:0.5 C5:0.5 H4:0.5 | A4:3'},
+{n:'Winter ballad',o:'our own ballad',p:2,t:126,bit:1,h:'Am F C G Am F C G C G Am F C G F C',s:'A:0.5 C5:0.5 E5:1 D5:0.5 C5:0.5 D5:1 | C5:0.5 A:0.5 F:1 A:0.5 C5:0.5 A:1 | G:0.5 C5:0.5 E5:1 D5:0.5 C5:0.5 G:1 | H:1.5 C5:0.5 D5:2 | A:0.5 C5:0.5 E5:1 D5:0.5 C5:0.5 D5:1 | C5:0.5 A:0.5 F:1 A:0.5 C5:0.5 A:1 | G:0.5 C5:0.5 E5:1 D5:0.5 C5:0.5 G:1 | H:1.5 C5:0.5 D5:2 | E5:1.5 G5:0.5 E5:1 C5:1 | D5:0.5 E5:0.5 D5:1 H:2 | C5:1.5 E5:0.5 C5:1 A:1 | A:0.5 H:0.5 C5:1 D5:2 | E5:1.5 G5:0.5 E5:1 C5:1 | D5:0.5 E5:0.5 G5:1 D5:2 | C5:1 A:1 C5:1 D5:1 | C5:4',nasz:1},
+{n:'Up to the stars!',o:'our own pop song',p:3,t:132,bit:1,h:'F G Am C F G Am C F G Am C F G Am C',s:'A:0.5 A:0.5 C5:0.5 A:0.5 -:0.5 C5:0.5 D5:0.5 C5:0.5 | H:0.5 H:0.5 D5:0.5 H:0.5 -:0.5 G:0.5 A:0.5 H:0.5 | C5:0.5 E5:0.5 D5:0.5 C5:0.5 -:0.5 A:0.5 C5:0.5 D5:0.5 | E5:1.5 D5:0.5 C5:2 | C5:0.5 D5:0.5 E5:1 G5:1 E5:1 | D5:0.5 E5:0.5 D5:0.5 H:0.5 G:2 | C5:0.5 D5:0.5 E5:1 A5:1 G5:1 | E5:0.5 D5:0.5 C5:0.5 D5:0.5 E5:2 | A:0.5 A:0.5 C5:0.5 A:0.5 -:0.5 C5:0.5 D5:0.5 C5:0.5 | H:0.5 H:0.5 D5:0.5 H:0.5 -:0.5 G:0.5 A:0.5 H:0.5 | C5:0.5 E5:0.5 D5:0.5 C5:0.5 -:0.5 A:0.5 C5:0.5 D5:0.5 | E5:1.5 D5:0.5 C5:2 | C5:0.5 D5:0.5 E5:1 G5:1 E5:1 | D5:0.5 E5:0.5 D5:0.5 H:0.5 G:2 | C5:0.5 D5:0.5 E5:1 A5:1 G5:1 | E5:0.5 D5:0.5 C5:0.5 D5:0.5 E5:2',nasz:1},
+{n:'Cat disco',o:'our own tune',p:2,t:128,bit:1,h:'Am G Am Am Am G Am Am F G C Am F G Am Am',s:'E:0.5 G:0.5 A:0.5 G:0.5 A:0.5 C5:0.5 A:1 | D:0.5 F:0.5 G:0.5 F:0.5 G:0.5 H:0.5 G:1 | E:0.5 G:0.5 A:0.5 G:0.5 A:0.5 C5:0.5 E5:1 | C5:0.5 H:0.5 A:0.5 G:0.5 A:2 | E:0.5 G:0.5 A:0.5 G:0.5 A:0.5 C5:0.5 A:1 | D:0.5 F:0.5 G:0.5 F:0.5 G:0.5 H:0.5 G:1 | E:0.5 G:0.5 A:0.5 G:0.5 A:0.5 C5:0.5 E5:1 | C5:0.5 H:0.5 A:0.5 G:0.5 A:2 | F:0.5 A:0.5 C5:0.5 A:0.5 F:0.5 A:0.5 C5:1 | G:0.5 H:0.5 D5:0.5 H:0.5 G:0.5 H:0.5 D5:1 | C5:0.5 E5:0.5 D5:0.5 C5:0.5 G:0.5 C5:0.5 E5:1 | D5:0.5 C5:0.5 H:0.5 C5:0.5 A:2 | F:0.5 A:0.5 C5:0.5 A:0.5 F:0.5 A:0.5 C5:1 | G:0.5 H:0.5 D5:0.5 H:0.5 G:0.5 H:0.5 D5:1 | E5:0.5 D5:0.5 C5:0.5 H:0.5 C5:0.5 D5:0.5 H:0.5 G:0.5 | A:4',nasz:1},
+{n:'Can-can',o:'Jacques Offenbach',p:3,t:138,bit:1,h:'C C G C C C G C C C G C C C G C',s:'C:2 D:0.5 F:0.5 E:0.5 D:0.5 | G:1 G:1 G:0.5 A:0.5 E:0.5 F:0.5 | D:1 D:1 D:0.5 F:0.5 E:0.5 D:0.5 | C:0.5 C5:0.5 H:0.5 A:0.5 G:0.5 F:0.5 E:0.5 D:0.5 | C:2 D:0.5 F:0.5 E:0.5 D:0.5 | G:1 G:1 G:0.5 A:0.5 E:0.5 F:0.5 | D:1 D:1 D:0.5 F:0.5 E:0.5 D:0.5 | C:0.5 C5:0.5 H:0.5 A:0.5 G:0.5 F:0.5 E:0.5 D:0.5 | C:2 D:0.5 F:0.5 E:0.5 D:0.5 | G:1 G:1 G:0.5 A:0.5 E:0.5 F:0.5 | D:1 D:1 D:0.5 F:0.5 E:0.5 D:0.5 | C:0.5 C5:0.5 H:0.5 A:0.5 G:0.5 F:0.5 E:0.5 D:0.5 | C:2 D:0.5 F:0.5 E:0.5 D:0.5 | G:1 G:1 G:0.5 A:0.5 E:0.5 F:0.5 | D:1 D:1 D:0.5 F:0.5 E:0.5 D:0.5 | C:1 G:1 C:2'},
+{n:'In the Hall of the Mountain King',o:'Edvard Grieg',p:3,t:126,h:'Am H Am C E E E E Am H Am Am',s:'A:0.5 H:0.5 C5:0.5 D5:0.5 E5:0.5 C5:0.5 E5:1 | D#5:0.5 H:0.5 D#5:1 D5:0.5 A#4:0.5 D5:1 | A:0.5 H:0.5 C5:0.5 D5:0.5 E5:0.5 C5:0.5 E5:0.5 A5:0.5 | G5:0.5 E5:0.5 C5:0.5 E5:0.5 G5:2 | E:0.5 F#:0.5 G#:0.5 A:0.5 H:0.5 G#:0.5 H:1 | C5:0.5 G#:0.5 C5:1 H:0.5 G#:0.5 H:1 | E:0.5 F#:0.5 G#:0.5 A:0.5 H:0.5 G#:0.5 H:1 | C5:0.5 G#:0.5 C5:1 H:2 | A:0.5 H:0.5 C5:0.5 D5:0.5 E5:0.5 C5:0.5 E5:1 | D#5:0.5 H:0.5 D#5:1 D5:0.5 A#4:0.5 D5:1 | A:0.5 H:0.5 C5:0.5 D5:0.5 E5:0.5 C5:0.5 E5:0.5 A5:0.5 | A5:1 E5:1 A4:2'},
+{n:'Turkish March',o:'Wolfgang Amadeus Mozart',p:3,t:116,s:'H:0.5 A:0.5 G#:0.5 A:0.5 | C5:1 -:1 D5:0.5 C5:0.5 H:0.5 C5:0.5 | E5:1 -:1 F5:0.5 E5:0.5 D#5:0.5 E5:0.5 | H5:0.5 A5:0.5 G#5:0.5 A5:0.5 H5:0.5 A5:0.5 G#5:0.5 A5:0.5 | C6:2 A5:1 C6:1 | H5:1 A5:1 G5:1 A5:1 | H5:1 A5:1 G5:1 A5:1 | H5:1 A5:1 G5:1 F#5:1 | E5:2 | H:0.5 A:0.5 G#:0.5 A:0.5 | C5:1 -:1 D5:0.5 C5:0.5 H:0.5 C5:0.5 | E5:1 -:1 F5:0.5 E5:0.5 D#5:0.5 E5:0.5 | H5:0.5 A5:0.5 G#5:0.5 A5:0.5 H5:0.5 A5:0.5 G#5:0.5 A5:0.5 | C6:2 A5:1 C6:1 | H5:1 A5:1 G5:1 A5:1 | H5:1 A5:1 G5:1 A5:1 | H5:1 A5:1 G5:1 F#5:1 | E5:2'},
+{n:'A Little Night Music',o:'Wolfgang Amadeus Mozart',p:2,t:132,h:'C C G G C C G C',s:'C5:1 -:0.5 G:0.5 C5:1 -:0.5 G:0.5 | C5:0.5 G:0.5 C5:0.5 E5:0.5 G5:2 | F5:1 -:0.5 D5:0.5 F5:1 -:0.5 D5:0.5 | F5:0.5 D5:0.5 H:0.5 D5:0.5 G:2 | C5:1 -:0.5 G:0.5 C5:1 -:0.5 G:0.5 | C5:0.5 G:0.5 C5:0.5 E5:0.5 G5:2 | F5:1 -:0.5 D5:0.5 F5:1 -:0.5 D5:0.5 | F5:0.5 D5:0.5 H:0.5 G:0.5 C5:2'},
+{n:'Silent Night',o:'Franz Xaver Gruber',p:2,t:112,h:'C C C C G G C C F F C C F F C C G G C C C G C',tk:3,s:'G:1.5 A:0.5 G:1 | E:3 | G:1.5 A:0.5 G:1 | E:3 | D5:2 D5:1 | H:3 | C5:2 C5:1 | G:3 | A:2 A:1 | C5:1.5 H:0.5 A:1 | G:1.5 A:0.5 G:1 | E:3 | A:2 A:1 | C5:1.5 H:0.5 A:1 | G:1.5 A:0.5 G:1 | E:3 | D5:2 D5:1 | F5:1.5 D5:0.5 H:1 | C5:3 | E5:3 | C5:1 G:1 E:1 | G:1.5 F:0.5 D:1 | C:3'},
+{n:'Happy Birthday',o:'Patty and Mildred Hill',g:'dz',p:2,t:116,h:'- C G G C C F C C',tk:3,s:'-:2 G:0.75 G:0.25 | A:1 G:1 C5:1 | H:2 G:0.75 G:0.25 | A:1 G:1 D5:1 | C5:2 G:0.75 G:0.25 | G5:1 E5:1 C5:1 | H:1 A:1 F5:0.75 F5:0.25 | E5:1 C5:1 D5:1 | C5:3'},
+{n:'Old MacDonald Had a Farm',o:'folk tune',g:'dz',p:1,t:138,bit:1,h:'F F F F F F F F F F F F F F F F',s:'F:1 F:1 F:1 C:1 | D:1 D:1 C:2 | A:1 A:1 G:1 G:1 | F:3 C:1 | F:1 F:1 F:1 C:1 | D:1 D:1 C:2 | A:1 A:1 G:1 G:1 | F:3 C:0.5 C:0.5 | F:1 F:1 F:1 C:0.5 C:0.5 | F:1 F:1 F:2 | F:0.5 F:0.5 F:1 F:0.5 F:0.5 F:1 | F:0.5 F:0.5 F:0.5 F:0.5 F:1 F:1 | F:1 F:1 F:1 C:1 | D:1 D:1 C:2 | A:1 A:1 G:1 G:1 | F:4'},
+{n:'Korobeiniki',o:'the tune known from Tetris',g:'sz',p:2,t:144,bit:1,h:'E Am E Am Dm C E Am E Am E Am Dm C E Am ',s:'E5:1 H:0.5 C5:0.5 D5:1 C5:0.5 H:0.5 | A:1 A:0.5 C5:0.5 E5:1 D5:0.5 C5:0.5 | H:1.5 C5:0.5 D5:1 E5:1 | C5:1 A:1 A:2 | -:0.5 D5:1 F5:0.5 A5:1 G5:0.5 F5:0.5 | E5:1.5 C5:0.5 E5:1 D5:0.5 C5:0.5 | H:1 H:0.5 C5:0.5 D5:1 E5:1 | C5:1 A:1 A:2 | E5:1 H:0.5 C5:0.5 D5:1 C5:0.5 H:0.5 | A:1 A:0.5 C5:0.5 E5:1 D5:0.5 C5:0.5 | H:1.5 C5:0.5 D5:1 E5:1 | C5:1 A:1 A:2 | -:0.5 D5:1 F5:0.5 A5:1 G5:0.5 F5:0.5 | E5:1.5 C5:0.5 E5:1 D5:0.5 C5:0.5 | H:1 H:0.5 C5:0.5 D5:1 E5:1 | C5:1 A:1 A:2'},
+{n:'Kalinka',o:'Ivan Larionov, 1860',g:'sz',p:2,t:132,bit:1,h:'- - E E E Am E E E Am E E E Am E E E Am E E E Am E E E Am ',tk:2,s:'-:3 E5:1 | D5:1 H:0.5 C5:0.5 D5:1 H:0.5 C5:0.5 | D5:1 C5:0.5 H:0.5 A:1 E5:0.5 E5:0.5 | D5:0.5 C5:0.5 H:0.5 C5:0.5 D5:1 H:0.5 C5:0.5 | D5:1 C5:0.5 H:0.5 A:1 E5:1 | D5:1 H:0.5 C5:0.5 D5:1 H:0.5 C5:0.5 | D5:1 C5:0.5 H:0.5 A:1 E5:0.5 E5:0.5 | D5:0.5 C5:0.5 H:0.5 C5:0.5 D5:1 H:0.5 C5:0.5 | D5:1 C5:0.5 H:0.5 A:1 E5:1 | D5:1 H:0.5 C5:0.5 D5:1 H:0.5 C5:0.5 | D5:1 C5:0.5 H:0.5 A:1 E5:0.5 E5:0.5 | D5:0.5 C5:0.5 H:0.5 C5:0.5 D5:1 H:0.5 C5:0.5 | D5:1 C5:0.5 H:0.5 A:2'},
+{n:'La Cucaracha',o:'Mexican tune',g:'sz',p:2,t:144,bit:1,h:'- F F F C C C C F F F F C C C C F',s:'-:2.5 C:0.5 C:0.5 C:0.5 | F:1.5 A:1 C:0.5 C:0.5 C:0.5 | F:1.5 A:2.5 | F:1 F:0.5 E:0.5 E:0.5 D:0.5 D:1 | C:2.5 C:0.5 C:0.5 C:0.5 | E:1.5 G:1 C:0.5 C:0.5 C:0.5 | E:1.5 G:2.5 | C5:1 D5:0.5 C5:0.5 A#:0.5 A:0.5 G:1 | F:2.5 C:0.5 C:0.5 C:0.5 | F:1.5 A:1 C:0.5 C:0.5 C:0.5 | F:1.5 A:2.5 | F:1 F:0.5 E:0.5 E:0.5 D:0.5 D:1 | C:2.5 C:0.5 C:0.5 C:0.5 | E:1.5 G:1 C:0.5 C:0.5 C:0.5 | E:1.5 G:2.5 | C5:1 D5:0.5 C5:0.5 A#:0.5 A:0.5 G:1 | F:4'},
+{n:'The Entertainer',o:'Scott Joplin, 1902',g:'sz',p:3,t:120,bit:1,h:'- C F C C C F D G C F C C C C G C',s:'-:3 D:0.5 D#:0.5 | E:0.5 C5:1 E:0.5 C5:1 E:0.5 C5:3 C5:0.5 D5:0.5 D#5:0.5 | E5:0.5 C5:0.5 D5:0.5 E5:1 H:0.5 D5:1 | C5:3 D:0.5 D#:0.5 | E:0.5 C5:1 E:0.5 C5:1 E:0.5 C5:3.5 A:0.5 G:0.5 | F#:0.5 A:0.5 C5:0.5 E5:1 D5:0.5 C5:0.5 A:0.5 | D5:3 D:0.5 D#:0.5 | E:0.5 C5:1 E:0.5 C5:1 E:0.5 C5:3 C5:0.5 D5:0.5 D#5:0.5 | E5:0.5 C5:0.5 D5:0.5 E5:1 H:0.5 D5:1 | C5:3 C5:0.5 D5:0.5 | E5:0.5 C5:0.5 D5:0.5 E5:1 C5:0.5 D5:0.5 C5:0.5 | E5:0.5 C5:0.5 D5:0.5 E5:1 C5:0.5 D5:0.5 C5:0.5 | E5:0.5 C5:0.5 D5:0.5 E5:1 H:0.5 D5:1 | C5:4'},
+{n:'When the Saints',o:'New Orleans spiritual',g:'sz',p:1,t:176,bit:1,h:'C C C C C C C G G C C F F C G C C C C C C C C G G C C F F C G C ',s:'-:1 C:1 E:1 F:1 | G:4 | -:1 C:1 E:1 F:1 | G:4 | -:1 C:1 E:1 F:1 | G:2 E:2 | C:2 E:2 | D:4 | -:1 E:1 E:1 D:1 | C:3 C:1 | E:2 G:1 G:1 | F:4 | -:2 E:1 F:1 | G:2 E:2 | C:2 D:2 | C:4 | -:1 C:1 E:1 F:1 | G:4 | -:1 C:1 E:1 F:1 | G:4 | -:1 C:1 E:1 F:1 | G:2 E:2 | C:2 E:2 | D:4 | -:1 E:1 E:1 D:1 | C:3 C:1 | E:2 G:1 G:1 | F:4 | -:2 E:1 F:1 | G:2 E:2 | C:2 D:2 | C:4'},
+{n:'Swan Lake',o:'Pyotr Tchaikovsky',g:'kl',p:2,t:96,h:'Am C F Am Am C F Am',s:'E5:2 A:0.5 H:0.5 C5:0.5 D5:0.5 | E5:1.5 C5:0.5 E5:1.5 C5:0.5 | E5:1.5 A:0.5 C5:0.5 A:0.5 F:0.5 C5:0.5 | A:2.5 D5:0.5 C5:0.5 H:0.5 | E5:2 A:0.5 H:0.5 C5:0.5 D5:0.5 | E5:1.5 C5:0.5 E5:1.5 C5:0.5 | E5:1.5 A:0.5 C5:0.5 A:0.5 F:0.5 C5:0.5 | A:4'},
+{n:'Dance of the Sugar Plum Fairy',o:'Pyotr Tchaikovsky, The Nutcracker',g:'kl',p:3,t:120,s:'-:3 G5:0.5 E5:0.5 | G5:1 F#5:1 D#5:1 E5:1 | D5:0.5 D5:0.5 D5:1 C#5:0.5 C#5:0.5 C#5:1 | C5:0.5 C5:0.5 C5:1 H:0.5 E5:0.5 C5:0.5 E5:0.5 | H:3 G:0.5 E:0.5 | G:1 F#:1 C5:1 H:1 | G5:0.5 G5:0.5 G5:1 F#5:0.5 F#5:0.5 F#5:1 | E5:0.5 E5:0.5 E5:1 D#5:0.5 F#5:0.5 E5:0.5 F#5:0.5 | D#5:3 G5:0.5 E5:0.5 | G5:1 F#5:1 D#5:1 E5:1 | D5:0.5 D5:0.5 D5:1 C#5:0.5 C#5:0.5 C#5:1 | C5:0.5 C5:0.5 C5:1 H:0.5 E5:0.5 C5:0.5 E5:0.5 | H:2 E5:2'},
+{n:'Spring',o:'Antonio Vivaldi, The Four Seasons',g:'kl',p:3,t:96,h:'- C C G C C G C C F C C C F C',s:'-:3.5 C5:0.5 | E5:0.5 E5:0.5 E5:0.5 D5:0.25 C5:0.25 G5:1.5 G5:0.25 F5:0.25 | E5:0.5 E5:0.5 E5:0.5 D5:0.25 C5:0.25 G5:1.5 G5:0.25 F5:0.25 | E5:0.5 F5:0.25 G5:0.25 F5:0.5 E5:0.5 D5:0.5 H:0.5 G:0.5 C5:0.5 | E5:0.5 E5:0.5 E5:0.5 D5:0.25 C5:0.25 G5:1.5 G5:0.25 F5:0.25 | E5:0.5 E5:0.5 E5:0.5 D5:0.25 C5:0.25 G5:1.5 G5:0.25 F5:0.25 | E5:0.5 F5:0.25 G5:0.25 F5:0.5 E5:0.5 D5:0.5 H:0.5 G:0.5 C5:0.5 | G5:0.5 F5:0.25 E5:0.25 F5:0.5 G5:0.5 A5:0.5 G5:1 C5:0.5 | G5:0.5 F5:0.25 E5:0.25 F5:0.5 G5:0.5 A5:0.5 G5:1 C5:0.5 | A5:0.5 G5:0.5 F5:0.5 E5:0.5 D5:1 C5:0.5 C5:0.5 | G5:0.5 F5:0.25 E5:0.25 F5:0.5 G5:0.5 A5:0.5 G5:1 C5:0.5 | G5:0.5 F5:0.25 E5:0.25 F5:0.5 G5:0.5 A5:0.5 G5:1 C5:0.5 | A5:0.5 G5:0.5 F5:0.5 E5:0.5 D5:1.5 C5:0.5 | C5:4'},
+{n:'Wedding March',o:'Felix Mendelssohn',g:'kl',p:2,t:112,h:'- F G C - F C C - F G C - F C C',s:'C5:2 H:1.5 F#:0.5 | A:1 G:1 F:1.5 D:0.5 | C:1.5 D:0.5 G:1.5 D:0.5 | E:2 C:0.5 E:0.5 G:0.5 H:0.5 | C5:2 H:1.5 F#:0.5 | A:1 G:1 F:1.5 D:0.5 | C:1 E:1 D:0.5 E:0.5 D:1 | C:4 | C5:2 H:1.5 F#:0.5 | A:1 G:1 F:1.5 D:0.5 | C:1.5 D:0.5 G:1.5 D:0.5 | E:2 C:0.5 E:0.5 G:0.5 H:0.5 | C5:2 H:1.5 F#:0.5 | A:1 G:1 F:1.5 D:0.5 | C:1 E:1 D:0.5 E:0.5 D:1 | C:4'},
+{n:'William Tell, gallop',o:'Gioacchino Rossini',g:'kl',p:3,t:152,bit:1,h:'- C C C G C C G C C C C G C C G C',s:'-:3 G:0.5 G:0.5 | G:1 G:0.5 G:0.5 G:1 G:0.5 G:0.5 | C5:1 D5:1 E5:1 G:0.5 G:0.5 | G:1 G:0.5 G:0.5 G:1 C5:0.5 E5:0.5 | D5:1 H:1 G:1 G:0.5 G:0.5 | G:1 G:0.5 G:0.5 G:1 G:0.5 G:0.5 | C5:1 D5:1 E5:1 C5:0.5 E5:0.5 | G5:2.5 F5:0.5 E5:0.5 D5:0.5 | C5:1 E5:1 C5:1 G:0.5 G:0.5 | G:1 G:0.5 G:0.5 G:1 G:0.5 G:0.5 | C5:1 D5:1 E5:1 G:0.5 G:0.5 | G:1 G:0.5 G:0.5 G:1 C5:0.5 E5:0.5 | D5:1 H:1 G:1 G:0.5 G:0.5 | G:1 G:0.5 G:0.5 G:1 G:0.5 G:0.5 | C5:1 D5:1 E5:1 C5:0.5 E5:0.5 | G5:2.5 F5:0.5 E5:0.5 D5:0.5 | C5:1 E5:1 C5:2'}];
+const AK={C:[48,52,55],G:[43,50,55],F:[41,48,57],Am:[45,52,57],Dm:[50,53,57],D:[50,54,57],'-':[],E:[40,47,56],H:[47,54,57]};
+for(const p of PIO){p.L=cz(p.s);p.H=p.h?p.h.split(' ').map((a,i)=>[i*(p.tk||4),AK[a]]):[]}
+const GRU={'First five notes':'pocz','Mary Had a Little Lamb':'pocz','Ode to Joy':'pocz','Jingle Bells':'sw','Silent Night':'sw','Für Elise':'kl','Can-can':'sz','In the Hall of the Mountain King':'kl','Turkish March':'kl','A Little Night Music':'kl'};
+const LIT=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],DO=['do','do#','re','re#','mi','fa','fa#','sol','sol#','la','la#','si'];
+const czar=m=>[1,3,6,8,10].includes(m%12);
+/* stopień na pięciolinii: C4 = 0 */
+const stop=m=>(Math.floor(m/12)-5)*7+[0,0,1,1,2,3,3,4,4,5,5,6][m%12];
+/* ---------- zapis ---------- */
+let S={tr:0,nz:0,t2:1,g:{}};try{S={...S,...JSON.parse(localStorage.getItem('pianinko')||'{}')}}catch{}const save=()=>{try{localStorage.setItem('pianinko',JSON.stringify(S))}catch{}};
+const HS=(location.hash||'').slice(1).split('-'),cicho=HS[1]=='1',ram=parent!==window,doDomku=m=>{if(ram)try{parent.postMessage({domek:1,...m},'*')}catch{}};
+let lud=[];addEventListener('message',ev=>{if(ev.source!==parent||!Array.isArray(ev.data?.postac))return;lud=ev.data.postac.filter(s=>typeof s=='string').map(s=>{const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);return i});if(lud[0]){$('lud').src=lud[0].src;$('lud').hidden=false}});doDomku({daj:1});
+/* ---------- dźwięk: każda nuta liczona z prawdziwej częstotliwości, A4 = 440 Hz ---------- */
+let AC=null,wyj=null;const buf={};
+function wake(){try{navigator.audioSession&&!mic.on&&(navigator.audioSession.type='playback')}catch{}try{AC||=new(window.AudioContext||webkitAudioContext)();AC.resume();if(!wyj){wyj=AC.createDynamicsCompressor();wyj.connect(AC.destination)}}catch{}}
+const hz=m=>440*2**((m-69)/12);
+function ton(m){if(buf[m])return buf[m];const R=AC.sampleRate,f=hz(m),T=2.6,n=Math.floor(R*T),b=AC.createBuffer(1,n,R),d=b.getChannelData(0),H=[1,.52,.3,.2,.11,.07,.045,.03].map((a,i)=>[a,f*(i+1)*Math.sqrt(1+.00035*(i+1)**2),1.5+i*1.05+f/500]).filter(h=>h[1]<R*.45);
+ for(const[a,w,k]of H){const c=2*Math.PI*w/R;for(let i=0;i<n;i++)d[i]+=a*Math.sin(c*i)*Math.exp(-k*i/R)}
+ let s=m*7919;for(let i=0;i<R*.03;i++){s=(s*16807)%2147483647;d[i]+=(s/1073741823-1)*.12*Math.exp(-i/R*180)}
+ const at=R*.004,od=R*.3;let mx=0;for(let i=0;i<n;i++){d[i]*=Math.min(1,i/at)*Math.min(1,(n-i)/od);mx=Math.max(mx,Math.abs(d[i]))}for(let i=0;i<n;i++)d[i]*=.62/mx;return buf[m]=b}
+const brzmi=new Map();
+function graj(m,g=1){if(cicho||!AC)return;try{pusc(m,.05);const s=AC.createBufferSource(),v=AC.createGain();s.buffer=ton(m);v.gain.value=g;s.connect(v).connect(wyj);s.start();brzmi.set(m,[s,v])}catch{}}
+function pusc(m,t=.28){const x=brzmi.get(m);if(!x)return;brzmi.delete(m);try{x[1].gain.setTargetAtTime(0,AC.currentTime,t/3);x[0].stop(AC.currentTime+t*2)}catch{}}
+function tik(g){if(cicho||!AC)return;const o=AC.createOscillator(),v=AC.createGain(),t=AC.currentTime;o.frequency.value=g?1500:1000;v.gain.setValueAtTime(.07,t);v.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+.06)}
+let szum=null;function beben(h){if(cicho||!AC)return;const t=AC.currentTime;if(h%4==0){const o=AC.createOscillator(),v=AC.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);v.gain.setValueAtTime(.3,t);v.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(v).connect(wyj);o.start(t);o.stop(t+.2)}
+ if(!szum){szum=AC.createBuffer(1,AC.sampleRate*.2,AC.sampleRate);const d=szum.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const kl=h%4==2,s=AC.createBufferSource(),f=AC.createBiquadFilter(),v=AC.createGain();s.buffer=szum;f.type='highpass';f.frequency.value=kl?1500:7000;v.gain.setValueAtTime(kl?.11:.04,t);v.gain.exponentialRampToValueAtTime(.001,t+(kl?.14:.05));s.connect(f).connect(v).connect(wyj);s.start(t);s.stop(t+.15)}
+/* ---------- prawdziwe pianino: mikrofon albo kabel MIDI ---------- */
+const mic={on:0};
+/* wysokość dźwięku z autokorelacji (NSDF) */
+function wysokosc(d,R){const n=1500,mn=Math.floor(R/1300),mx=Math.min(Math.floor(R/115),d.length-n-1);let e=0;for(let i=0;i<n;i++)e+=d[i]*d[i];const rms=Math.sqrt(e/n);if(rms<.006)return[0,rms];let bv=0,bt=0,pv=-1,pp=-1,L=[],up=0;let e2=0;for(let i=0;i<n;i++)e2+=d[i+mn]*d[i+mn];
+ for(let t=mn;t<mx;t++){let c=0;for(let i=0;i<n;i+=1)c+=d[i]*d[i+t];const v=2*c/(e+e2);e2+=d[t+n]*d[t+n]-d[t]*d[t];if(pv>pp&&pv>=v&&pv>.5)L.push([t-1,pp,pv,v]);pp=pv;pv=v;if(v>bv){bv=v;bt=t}}
+ if(!L.length||bv<.8)return[0,rms];const m=Math.max(...L.map(x=>x[2])),x=L.find(x=>x[2]>m*.92),k=(x[1]-x[3])/(2*(x[1]-2*x[2]+x[3])||1);return[R/(x[0]+k),rms]}
+async function mikrofon(){if(mic.on){mic.str.getTracks().forEach(t=>t.stop());mic.on=0;$('mik').setAttribute('aria-pressed',false);$('mik').style.background='';wake();return}
+ wake();try{try{navigator.audioSession&&(navigator.audioSession.type='play-and-record')}catch{}const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});mic.str=s;mic.an=AC.createAnalyser();mic.an.fftSize=4096;AC.createMediaStreamSource(s).connect(mic.an);mic.d=new Float32Array(4096);mic.on=1;mic.nu=0;mic.il=0;mic.min=1;mic.gr=0;$('mik').setAttribute('aria-pressed',true);$('mik').style.background='#7be0c3';info('Listening! Put the iPad near the piano and play one note at a time.')}
+ catch{info('I can’t use the microphone. Allow it in settings or play on the screen.')}}
+function sluchaj(dt){if(!mic.on||!G)return;mic.cz=(mic.cz||0)+dt;if(mic.cz<.028)return;mic.cz=0;mic.an.getFloatTimeDomainData(mic.d);const d=mic.d.subarray(4096-2048-450),[f,rms]=wysokosc(d,AC.sampleRate);mic.min=Math.min(mic.min*1.04+.0002,rms);if(!f){if(rms<.005)mic.gr=0;mic.il=0;return}const m=Math.round(69+12*Math.log2(f/440));if(m==mic.nu)mic.il++;else{mic.nu=m;mic.il=1}
+ const atak=rms>mic.min*1.9;if(mic.il>=2&&(m!=mic.gr||atak)){mic.gr=m;mic.min=rms;wcisk(m,'mik')}}
+try{navigator.requestMIDIAccess?.().then(a=>{const p=()=>{for(const i of a.inputs.values())i.onmidimessage=e=>{const[s,m,v]=e.data;if((s&240)==144&&v){wake();graj(m,.4+v/200);wcisk(m,'midi')}else if((s&240)==128||(s&240)==144)pusc(m)}};p();a.onstatechange=p},()=>{})}catch{}
+/* ---------- gra ---------- */
+let G=null,W=0,H=0,K=[],last=0,time=0;const cv=$('c'),c=cv.getContext('2d'),pt=new Map();
+const TR=[['I’ll wait','The game waits for the right key. Play as fast as you can.'],['In time','The notes don’t wait: press the key when the ball touches the line.']],TM=[['Slow',.7],['Medium',1],['Fast',1.3],['Turbo',1.6]],NZ=['C D E','do re mi','No names'];
+const gw=n=>`<svg viewBox="0 0 66 22">${[11,33,55].map((x,i)=>`<path transform="translate(${x} 11.500) scale(.86)" d="M0-12L3.500-4 12-4 5 2 8 11 0 6-8 11-5 2-12-4-3.500-4Z" fill="${i<n?'#ffb02e':'#e3d8c4'}"/>`).join('')}</svg>`;
+const nazwa=m=>S.nz==2?'':(S.nz?DO:LIT)[m%12];
+let inf=null;const info=t=>{inf={t,cz:4}};
+function menu(){G=null;$('gra').hidden=true;$('okno').hidden=true;$('menu').hidden=false;for(const m of[...brzmi.keys()])pusc(m);if(mic.on)mikrofon();
+ const seg=(id,L,k)=>{$(id).innerHTML=L.map((t,i)=>`<button data-i="${i}" aria-pressed="${S[k]==i}">${t}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b){wake();S[k]=+b.dataset.i;save();menu();graj(60+[0,4,7,12][S[k]])}}};
+ seg('tryb',TR.map(t=>t[0]),'tr');seg('nazwy',NZ,'nz');seg('tempo',TM.map(t=>t[0]),'t2');$('opis').textContent=TR[S.tr][1];
+ const kaw=(p,i,k)=>`<button data-i="${i}"><i style="background:${['','#5bbf4a','#ff9130','#f2545b'][p.p]}">${k+1}</i><span><b>${p.n}</b><small>${p.o}</small></span>${gw(S.g[i+'-'+S.tr]||0)}</button>`,W2=PIO.map((p,i)=>[p,i]);
+ $('lista').innerHTML=[['nasz','Our hits'],['pocz','To begin with'],['dz','For children'],['sz','Fast and cheerful'],['sw','Christmas'],['kl','Classical']].map(([g,t])=>[t,q=>(q.g||GRU[q.n]||(q.nasz?'nasz':'dz'))==g]).map(([t,f])=>`<h3>${t}</h3>`+W2.filter(q=>f(q[0])).map(([p,i],k)=>kaw(p,i,k)).join('')).join('')}
+/* klawiatura obejmuje całą piosenkę i zawsze zaczyna się od pełnego zestawu białych klawiszy */
+function klaw(L){const wide=W>620,ms=L?L.map(n=>n.m):[60,wide?84:71];let a=Math.min(...ms),b=Math.max(...ms);if(czar(a))a--;if(czar(b))b++;const ile=()=>{let n=0;for(let m=a;m<=b;m++)n+=!czar(m);return n},cel=wide?(W>1000?15:12):8;let k=0;while(ile()<cel){if(k++%3==0&&a>55&&ile()<cel-2){do a--;while(czar(a))}else{do b++;while(czar(b))}}
+ const w=W/ile(),y=H-Math.min(H*.34,w*4.6,250);K=[];let x=0;for(let m=a;m<=b;m++)if(!czar(m)){K.push({m,x,w,y,h:H-y});x+=w}for(let m=a;m<=b;m++)if(czar(m)){const l=K.find(q=>q.m==m-1);if(l)K.push({m,x:l.x+l.w-w*.3,w:w*.6,y,h:(H-y)*.61,cz:1})}}
+function size(){if($('gra').hidden)return;const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);c.setTransform(d,0,0,d,0,0);klaw(G&&G.L)}
+function zagraj(i,tr=S.tr,sl=0){wake();const p=i==null?null:PIO[i];G={i,p,tr:sl?2:p?tr:3,L:p&&p.L.map(n=>({...n})),t:tr==0&&!sl?-1.2:-3.2,k:0,ok:0,zle:0,ped:0,cz:{},it:[],seria:0,mx:0,ts:p?p.t/60*TM[S.t2][1]:1,ost:[],tk:-9};$('menu').hidden=true;$('okno').hidden=true;$('gra').hidden=false;$('tyt').textContent=p?p.n:'Free play';$('posl').hidden=!p;$('posl').textContent=sl?'I’ll play!':'Listen';$('post').style.visibility=p?'':'hidden';inf=null;size();last=0;G.vt=G.t;let gen=[...new Set([...(p?p.L.map(n=>n.m):[60,62,64,65,67,69,71,72]),...(p?p.H.flatMap(h=>h[1]):[])])];const g0=G,nx=()=>{const m=gen.pop();if(m==null||!AC||G!==g0)return;ton(m);setTimeout(nx,8)};setTimeout(nx,30)}
+const sz=.34;/* okno rytmu w sekundach */
+/* z prawdziwego pianina liczy się nazwa nuty, bez względu na oktawę */
+const pasuje=(m,n,src)=>src=='ekr'?m==n.m:(m-n.m)%12==0;
+function wcisk(m,src='ekr'){if(!G)return;const pk=src=='ekr'?m:(G.L||[]).slice(G.k,G.k+4).find(n=>pasuje(m,n,src))?.m??m;G.cz[pk]={t:.28,c:0};if(G.tr==3){G.ost.push(m);if(G.ost.length>14)G.ost.shift();iskry(pk);return}if(G.tr==2||G.kon)return;
+ if(G.tr==0){const n=G.L[G.k];if(!n)return;if(pasuje(m,n,src)){if(src=='mik'&&n.b-G.t>.9)return;if(!n.z)G.ok++;n.s=1;G.t=Math.max(G.t,n.b);G.k++;iskry(n.m);G.seria++;G.mx=Math.max(G.mx,G.seria);G.nas=.5}else if(n.b-G.t<.6){n.z=1;G.zle++;G.seria=0;G.cz[pk]={t:.35,c:1};G.pod=n.m;G.nas=-.7}}
+ else{const o=G.L.filter(n=>!n.s&&!n.x&&pasuje(m,n,src)).map(n=>[Math.abs(n.b-G.t)/G.ts,n]).sort((a,b)=>a[0]-b[0])[0];if(o&&o[0]<sz){const n=o[1];n.s=1;G.ok+=o[0]<.15?1:.75;G.seria++;G.mx=Math.max(G.mx,G.seria);iskry(n.m);G.nap={t:o[0]<.15?'Perfect!':o[1].b>G.t?'A little early':'A little late',cz:.7};G.nas=.5}else{G.seria=0;G.cz[pk]={t:.3,c:1}}}}
+function iskry(m){const k=K.find(q=>q.m==m);if(!k||calm)return;for(let i=0;i<9;i++)G.it.push({x:k.x+k.w/2,y:k.y,a:(Math.random()-.5)*260,b:-120-Math.random()*220,t:.55,c:KOL[m%12]})}
+function koniec(){G.kon=1;const n=G.L.length,q=G.ok/n,s=q>=.92?3:q>=.7?2:q>=.35?1:0,k=G.i+'-'+G.tr,rek=s>(S.g[k]||0);if(rek)S.g[k]=s;save();const nag=[2,5,9,14][s]+(G.tr?3:0)+(PIO[G.i].p-1)*2;doDomku({gwiazdki:nag});
+ $('ot').textContent=['Keep trying!','Well done!','Beautifully played!','Masterful!'][s];$('og').innerHTML=gw(s);$('op').textContent=(G.tr?`Notes hit: ${G.L.filter(n=>n.s).length} z ${n}. Longest streak: ${G.mx}.`:G.zle?`Mistakes: ${G.zle}.`:'Not a single mistake!')+(ram?` Stars: ${nag}.`:'');
+ if(lud[1]){$('lud2').src=lud[1].src;$('lud2').hidden=false}$('o1').textContent=G.tr==0&&s==3?'Now in time':'Again';const i=G.i,t=G.tr==0&&s==3?1:G.tr;$('o1').onclick=()=>zagraj(i,t);$('o2').textContent='Another song';$('o2').onclick=menu;$('okno').hidden=false}
+/* ---------- rysowanie ---------- */
+const rr=(x,y,w,h,r,f)=>{c.fillStyle=f;c.beginPath();r=Math.min(r,w/2,h/2);c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.fill()};
+const tx=(t,x,y,z,f,al='center')=>{c.font=`800 ${z}px "Baloo 2",sans-serif`;c.textAlign=al;c.textBaseline='middle';c.fillStyle=f;c.fillText(t,x,y)};
+const KLUCZ=new Path2D('M12 34C4 34 2 26 7 22C12 18 20 21 20 28C20 36 10 40 3 35C-5 29-2 18 6 11C13 5 17-1 16-9C15-16 10-17 8-10C6-2 9 12 12 27C14 38 15 46 11 50C7 54 1 51 3 47');
+/* pięciolinia: ta sama nuta co na klawiszu, w tym samym kolorze */
+function pieciol(y0,h){const s=h/11.5,x0=10,w=W-20;rr(x0,y0,w,h,16,'#fffdf6');const yy=q=>y0+h*.5+(6-q)*s*.5+s*.6;c.strokeStyle='#8d80ad';c.lineWidth=1.5;for(let q=2;q<=10;q+=2){c.beginPath();c.moveTo(x0+10,yy(q));c.lineTo(x0+w-10,yy(q));c.stroke()}
+ c.save();c.translate(x0+20,yy(4)-s*1.75*1);c.scale(s/14.5,s/14.5);c.translate(0,-2);c.strokeStyle=INK;c.lineWidth=4;c.lineCap='round';c.stroke(KLUCZ);c.restore();
+ const xl=x0+58,nuta=(m,d,x,st)=>{const q=stop(m),y=yy(q),f=st==1?'#c9c0dc':KOL[m%12];c.strokeStyle='#8d80ad';c.lineWidth=1.5;for(let k=0;k>=q;k-=2){c.beginPath();c.moveTo(x-s*1.05,yy(k));c.lineTo(x+s*1.05,yy(k));c.stroke()}for(let k=12;k<=q;k+=2){c.beginPath();c.moveTo(x-s*1.05,yy(k));c.lineTo(x+s*1.05,yy(k));c.stroke()}
+  if(st==2){c.fillStyle='rgba(255,210,63,.5)';c.beginPath();c.arc(x,y,s*1.25,0,7);c.fill()}const pu=d>=2;c.save();c.translate(x,y);c.rotate(-.32);c.beginPath();c.ellipse(0,0,s*.66,s*.47,0,0,7);if(pu){c.strokeStyle=f;c.lineWidth=s*.22;c.stroke()}else{c.fillStyle=f;c.fill()}c.restore();
+  if(d<4){const g=q>=6?1:-1,xs=x-g*s*.58;c.strokeStyle=f;c.lineWidth=s*.17;c.beginPath();c.moveTo(xs,y);c.lineTo(xs,y+g*s*3.1);c.stroke();if(d<1){c.beginPath();c.moveTo(xs,y+g*s*3.1);c.quadraticCurveTo(xs+s*1.1,y+g*s*2.3,xs+s*.75,y+g*s*1.3);c.stroke()}}if(d==1.5||d==3){c.fillStyle=f;c.beginPath();c.arc(x+s*1.05,y-s*.2,s*.16,0,7);c.fill()}if(czar(m))tx('#',x-s*1.2,y,s*1.5,f)};
+ if(!G.L){G.ost.forEach((m,i)=>nuta(m,1,xl+20+i*Math.min(44,(w-110)/14),i==G.ost.length-1?2:0));if(!G.ost.length)tx('Press a key and I’ll show its note',x0+w/2+20,y0+h/2,Math.min(19,W/24),'#8d80ad');return}
+ const st=Math.max(40,s*2.9),n=Math.floor((w-86)/st),a=G.tr==1||G.tr==2?Math.max(0,G.L.findIndex(q=>q.b>=G.t-.15)):G.k,od=Math.max(0,Math.min(G.L.length-n,(a<0?G.L.length:a)-2));for(let i=od;i<Math.min(G.L.length,od+n);i++){const q=G.L[i];nuta(q.m,q.d,xl+22+(i-od)*st,i==a?2:i<a?1:0)}}
+function rys(){c.fillStyle='#3b2f73';c.fillRect(0,0,W,H);const hs=cl(H*.2,84,150),y0=6,ky=K[0].y,gy=y0+hs+8,ob=ky-gy;pieciol(y0,hs);c.save();c.beginPath();c.rect(0,gy,W,ob);c.clip();for(const k of K)if(!k.cz){c.fillStyle=k.m%12==0||k.m%12==5?'#46397f':'#413577';c.fillRect(k.x,gy,k.w-1.5,ob)}
+ if(G.L){const na=G.tr==1||G.tr==2?4.2:3.6,pp=ob/na;for(const n of G.L){if(n.s&&G.tr!=2)continue;const y=ky-(n.b-(G.vt??G.t))*pp;if(y<gy-n.d*pp||y>ky+90)continue;const k=K.find(q=>q.m==n.m);if(!k)continue;const w=k.cz?k.w*1.05:k.w*.8,h=Math.max(w*.62,n.d*pp-7),x=k.x+k.w/2-w/2,na2=G.tr==0&&n===G.L[G.k];c.globalAlpha=n.x?.3:1;rr(x,y-h,w,h,Math.min(16,w*.32),KOL[n.m%12]);rr(x+w*.12,y-h+4,w*.76,Math.min(8,h*.2),4,'rgba(255,255,255,.4)');if(na2&&G.t>=n.b-.02){c.strokeStyle='#fff';c.lineWidth=3+Math.sin(time*8)*1.2;c.beginPath();c.roundRect?.(x,y-h,w,h,Math.min(16,w*.32));c.stroke()}const z=Math.min(w*.55,24);if(S.nz<2)tx(nazwa(n.m),x+w/2,y-Math.min(h/2,w*.42),S.nz&&nazwa(n.m).length>2?z*.72:z,'#fff');c.globalAlpha=1}}
+ c.restore();c.fillStyle='#ffd23f';c.fillRect(0,ky-5,W,5);
+ const cel=G.L&&G.tr==0?G.L[G.k]:null;
+ for(const k of K){const p=G.cz[k.m],zl=p&&p.c,na=cel&&cel.m==k.m&&G.t>cel.b-1,f=p?(zl?'#d9ccd4':KOL[k.m%12]):k.cz?'#352a4a':'#fffdf6';rr(k.x+1,k.y+(p?4:0),k.w-2,k.h-(k.cz?0:4),k.cz?6:9,k.cz?'#241b36':'#cfc4e0');rr(k.x+1,k.y+(p?4:0),k.w-2,k.h-(k.cz?7:12),k.cz?6:9,f);
+  if(na&&!p){c.globalAlpha=.35+.3*Math.sin(time*6);rr(k.x+1,k.y,k.w-2,k.h-(k.cz?7:12),k.cz?6:9,KOL[k.m%12]);c.globalAlpha=1}
+  if(!k.cz){const r=Math.min(k.w*.34,21),y=k.y+k.h-r-20;c.fillStyle=p&&!zl?'#fff':KOL[k.m%12];c.beginPath();c.arc(k.x+k.w/2,y,r,0,7);c.fill();if(S.nz<2){const t=nazwa(k.m);tx(t,k.x+k.w/2,y+1,t.length>2?r*.88:r*1.15,p&&!zl?KOL[k.m%12]:'#fff')}if(G.p?.r&&k.m>=60&&k.m<=67)tx(stop(k.m)+1,k.x+k.w/2,y-r-13,Math.min(17,r),'#8d80ad')}}
+ for(const i of G.it){c.globalAlpha=Math.max(0,i.t/.55);c.fillStyle=i.c;c.beginPath();c.arc(i.x,i.y,5.5,0,7);c.fill()}c.globalAlpha=1;
+ const L=lud[G.nas>0?1:0],lh=Math.min(110,ob*.34);if(L&&L.complete&&L.naturalWidth){const w=lh*L.naturalWidth/L.naturalHeight;c.drawImage(L,W-w-8,gy+6-(calm?0:Math.abs(Math.sin(time*(G.nas>0?9:3)))*(G.nas>0?9:3)),w,lh)}
+ if(G.seria>4)tx(`Streak ${G.seria}!`,14,gy+22,22,'#ffd23f','left');if(G.nap)tx(G.nap.t,W/2,gy+34,26,G.nap.t[0]=='I'?'#8df0a4':'#ffd23f');
+ if(G.L&&G.t<0){const n=Math.ceil(-G.t);if(n<=3)tx(n,W/2,gy+ob*.45,90,'#fff')}
+ const pok=G.p?.r&&G.L&&G.t<0&&G.tr<2?'The numbers above the circles are right-hand fingers: 1 is the thumb':null,I2=inf?.t||pok;if(I2){c.font='800 17px "Baloo 2",sans-serif';const sl=I2.split(' '),li=[''];for(const s of sl){if(c.measureText(li.at(-1)+' '+s).width>W-70)li.push('');li[li.length-1]+=(li.at(-1)?' ':'')+s}const h=li.length*22+16,y=ky-h-14;rr(20,y,W-40,h,16,'rgba(255,248,234,.95)');li.forEach((t,i)=>tx(t,W/2,y+19+i*22,17,INK))}}
+function krok(dt){for(const k in G.cz)if((G.cz[k].t-=dt)<=0&&!G.cz[k].d)delete G.cz[k];for(const i of G.it){i.t-=dt;i.x+=i.a*dt;i.b+=700*dt;i.y+=i.b*dt}G.it=G.it.filter(i=>i.t>0);if(G.nap&&(G.nap.cz-=dt)<=0)G.nap=null;if(inf&&(inf.cz-=dt)<=0)inf=null;G.nas=(G.nas||0)-Math.sign(G.nas||0)*Math.min(Math.abs(G.nas||0),dt);if(!G.L||G.kon)return;
+ const pt0=G.t;let nt=G.t+dt*G.ts*(G.tr==0&&G.t>0?2.2:1);const kn=G.L.at(-1).b+G.L.at(-1).d;if(G.tr==0){const n=G.L[G.k];if(n)nt=Math.min(nt,n.b)}
+ G.t=nt;if(!mic.on)for(const[b,a]of G.p.H)if(pt0<=b&&nt>b)a.forEach((m,i)=>setTimeout(()=>G&&graj(m,.2),i*18));
+ if(G.p.bit&&!mic.on&&G.tr&&nt>0){const h=Math.floor(nt*2);if(h>Math.floor(pt0*2))beben(h%8)}
+ G.vt=G.tr==0?G.vt+(nt-G.vt)*Math.min(1,dt*16):nt;const bt=Math.floor(nt);if(bt>Math.floor(pt0)&&(G.tr==1||nt<0)&&bt>=-3)tik(bt<0||bt%4==0);
+ if(G.tr==2)for(const n of G.L)if(!n.s&&n.b<=nt){n.s=1;graj(n.m);G.cz[n.m]={t:Math.min(.5,n.d/G.ts*.8),c:0};setTimeout(()=>pusc(n.m),n.d/G.ts*900);G.nas=.3}
+ if(G.tr==1)for(const n of G.L)if(!n.s&&!n.x&&(nt-n.b)/G.ts>sz){n.x=1;G.seria=0}
+ $('post').firstChild.style.width=(G.tr==0?G.k/G.L.length:cl(nt/kn,0,1))*100+'%';if(G.tr==0?G.k>=G.L.length&&nt>=G.L.at(-1).b+.9:nt>kn+.5){if(G.tr==2)zagraj(G.i);else koniec()}}
+/* ---------- palce i klawiatura ---------- */
+const kt=(x,y)=>K.filter(k=>x>=k.x&&x<k.x+k.w&&y>=k.y&&y<k.y+k.h).sort((a,b)=>(b.cz||0)-(a.cz||0))[0];
+const poz=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{e.preventDefault();if(!G)return;wake();try{cv.setPointerCapture(e.pointerId)}catch{}const k=kt(...poz(e));pt.set(e.pointerId,k?.m);if(k){graj(k.m);wcisk(k.m);if(G.cz[k.m])G.cz[k.m].d=1}});
+cv.addEventListener('pointermove',e=>{if(!pt.has(e.pointerId)||!G||G.L)return;const k=kt(...poz(e)),o=pt.get(e.pointerId);if(k&&k.m!=o){if(o!=null){pusc(o);if(G.cz[o])G.cz[o].d=0}pt.set(e.pointerId,k.m);graj(k.m);wcisk(k.m);if(G.cz[k.m])G.cz[k.m].d=1}});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{const m=pt.get(e.pointerId);pt.delete(e.pointerId);if(m!=null){pusc(m);if(G?.cz[m])G.cz[m].d=0}});
+const KB='awsedftgyhujkolp;';addEventListener('keydown',e=>{if(!G||e.repeat)return;const i=KB.indexOf(e.key.toLowerCase());if(i>=0){wake();graj(60+i);wcisk(60+i)}});addEventListener('keyup',e=>{const i=KB.indexOf(e.key.toLowerCase());if(i>=0)pusc(60+i)});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+$('lista').onclick=e=>{const b=e.target.closest('button');if(b)zagraj(+b.dataset.i)};$('wolne').onclick=()=>zagraj(null);$('wyj').onclick=menu;$('posl').onclick=()=>zagraj(G.i,S.tr,G.tr!=2);$('mik').hidden=!navigator.mediaDevices?.getUserMedia;$('mik').onclick=mikrofon;$('dom').hidden=!ram;$('dom').onclick=()=>doDomku({koniec:1});
+const ro=new ResizeObserver(size);ro.observe(cv);
+function loop(n){const dt=Math.min(.05,last?(n-last)/1000:.016);last=n;time+=dt;if(G&&W){sluchaj(dt);if(G)krok(dt);if(G&&K.length)rys()}requestAnimationFrame(loop)}
+menu();requestAnimationFrame(loop);
+}
+</script></body></html>
